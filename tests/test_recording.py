@@ -321,3 +321,20 @@ def test_record_config_directory(tmp_path):
     finally:
         # reset config so other tests are not affected
         fpl.Figure.config.start_recording.directory = default
+
+def test_close(tmp_path):
+    fig = make_figure()
+    fig.start_recording(tmp_path / "test.mp4")
+    fig.canvas.draw()
+
+    # an active recording is saved
+    fig.close()
+    assert fig.canvas.get_closed()
+    assert not fig.recording
+    assert len(decode(tmp_path / "test.mp4")) == 1
+
+    # closing twice, or before show(), is fine
+    fig.close()
+    fig = fpl.Figure(canvas="offscreen", size=CANVAS_SIZE)
+    fig.close()
+    assert fig.canvas.get_closed()
