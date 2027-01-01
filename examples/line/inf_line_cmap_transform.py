@@ -9,7 +9,7 @@ order. Here each line at an x-position is colored according to the sine value at
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 figure = fpl.Figure(size=(700, 560))

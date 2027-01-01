@@ -2,8 +2,8 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import TextureArray
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import TextureArray
 from .utils_textures import MAX_TEXTURE_SIZE, check_texture_array, check_image_graphic
 
 

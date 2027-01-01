@@ -10,8 +10,8 @@ clicked point. Fly around the 3D scatter using WASD keys and click on points to 
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 # make a gaussian cloud
 data = np.random.normal(loc=0, scale=3, size=1500).reshape(500, 3)
@@ -33,7 +33,7 @@ old_props = {"index": None, "size": None, "edge_colors": None}
 
 
 @scatter.add_event_handler("click")
-def highlight_point(ev: pygfx.PointerEvent):
+def highlight_point(ev: pygfxdawn.PointerEvent):
     global old_props
 
     # the index of the point that was just clicked

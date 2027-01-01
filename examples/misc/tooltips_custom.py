@@ -10,7 +10,7 @@ the species and cluster label of the point that is being hovered by the mouse po
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from sklearn.cluster import AgglomerativeClustering
 from sklearn import datasets
 

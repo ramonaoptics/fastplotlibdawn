@@ -9,7 +9,7 @@ an image using portions of it fourier transform
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 image = iio.imread("imageio:camera.png")

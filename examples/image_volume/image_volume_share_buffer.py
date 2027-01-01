@@ -10,8 +10,8 @@ to display a slice of the volume. We can share the data buffer on the GPU betwee
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 from imgui_bundle import imgui
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiWindow
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiWindow
 import imageio.v3 as iio
 from skimage.filters import gaussian
 

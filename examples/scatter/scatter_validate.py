@@ -9,7 +9,7 @@ Example that shows some scatter plot features for test validation.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 xs = np.linspace(0, 2 * np.pi, 10)

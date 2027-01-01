@@ -13,7 +13,7 @@ unless a ``path`` is given. Recording requires ``av``: ``pip install av``
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'code'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # number of frames to record

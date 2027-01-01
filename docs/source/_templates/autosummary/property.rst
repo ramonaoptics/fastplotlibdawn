@@ -4,5 +4,5 @@
 
 .. autoproperty:: {{ objname }}
 
-.. minigallery:: fastplotlib.{{ objname }}
+.. minigallery:: fastplotlibdawn.{{ objname }}
     :add-heading: Examples

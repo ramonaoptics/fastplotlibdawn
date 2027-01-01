@@ -9,7 +9,7 @@ Example of a sphere with a ripple effect by setting the data on every render.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate 6s'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 figure = fpl.Figure(size=(700, 560), cameras="3d", controller_types="orbit")

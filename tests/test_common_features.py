@@ -3,8 +3,8 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import (
     GraphicFeatureEvent,
     Name,
     Offset,

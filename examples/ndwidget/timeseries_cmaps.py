@@ -9,7 +9,7 @@ NDWidget timeseries example with colormaps and transforms, can be useful for thi
 # sphinx_gallery_pygfx_docs = 'animate 6s 20fps'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from itertools import cycle
 
 # generate some toy timeseries data

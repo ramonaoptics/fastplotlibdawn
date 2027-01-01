@@ -2,11 +2,11 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 import cmap as cmap_lib
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import (
     VertexPositions,
     VertexColors,
     VertexCmap,
@@ -19,6 +19,7 @@ from fastplotlib.graphics.features import (
     GraphicFeatureEvent,
 )
 
+from fastplotlibdawn.utils.functions import cmap_to_pygfx
 from .utils import (
     generate_positions_spiral_data,
     generate_color_inputs,
@@ -50,17 +51,17 @@ def test_uniform_colors(graphic_type, colors):
         graphic = fig[0, 0].add_scatter(data=data, colors=colors)
 
     assert isinstance(graphic._colors, UniformColor)
-    assert isinstance(graphic.colors, pygfx.Color)
-    assert graphic.world_object.material.color_mode == pygfx.ColorMode.uniform
+    assert isinstance(graphic.colors, pygfxdawn.Color)
+    assert graphic.world_object.material.color_mode == pygfxdawn.ColorMode.uniform
 
     if isinstance(colors, str) and colors == "w":
         # default white
-        assert graphic.colors == pygfx.Color([1, 1, 1])
+        assert graphic.colors == pygfxdawn.Color([1, 1, 1])
     else:
         # should be blue
-        assert graphic.colors == pygfx.Color([0, 0, 1])
+        assert graphic.colors == pygfxdawn.Color([0, 0, 1])
 
-    # check pygfx material
+    # check pygfxdawn material
     npt.assert_almost_equal(
         graphic.world_object.material.color, np.asarray(graphic.colors)
     )
@@ -123,7 +124,7 @@ def test_positions_graphic_vertex_colors(
     assert isinstance(graphic._colors, VertexColors)
     assert isinstance(graphic.colors, VertexColors)
     assert len(graphic.colors) == len(graphic.data)
-    assert graphic.world_object.material.color_mode == pygfx.ColorMode.vertex
+    assert graphic.world_object.material.color_mode == pygfxdawn.ColorMode.vertex
     assert graphic.world_object.geometry.colors is graphic.colors._fpl_buffer
 
     # multi colors
@@ -156,10 +157,10 @@ def test_cmap(
     assert isinstance(graphic.cmap, cmap_lib.Colormap)
     assert isinstance(graphic._cmap_transform, VertexCmapTransform)
     assert isinstance(graphic._cmap_range, VertexCmapRange)
-    assert graphic.world_object.material.color_mode == pygfx.ColorMode.vertex_map
+    assert graphic.world_object.material.color_mode == pygfxdawn.ColorMode.vertex_map
 
-    assert isinstance(graphic.world_object.material.map, pygfx.TextureMap)
-    assert isinstance(graphic.world_object.geometry.texcoords, pygfx.Buffer)
+    assert isinstance(graphic.world_object.material.map, pygfxdawn.TextureMap)
+    assert isinstance(graphic.world_object.geometry.texcoords, pygfxdawn.Buffer)
 
     if cmap_transform is None:
         transform = np.linspace(0, 1, len(data))
@@ -176,13 +177,13 @@ def test_cmap(
         )
 
     # verify buffer values
-    npt.assert_almost_equal(graphic.world_object.material.map.texture.data, cmap_lib.Colormap(cmap).to_pygfx().texture.data)
+    npt.assert_almost_equal(graphic.world_object.material.map.texture.data, cmap_to_pygfx(cmap_lib.Colormap(cmap)).texture.data)
 
     # test changing cmap but not transform
     graphic.cmap = "viridis"
 
     assert graphic.cmap.name == "bids:viridis"
-    npt.assert_almost_equal(graphic.world_object.material.map.texture.data, cmap_lib.Colormap("viridis").to_pygfx().texture.data)
+    npt.assert_almost_equal(graphic.world_object.material.map.texture.data, cmap_to_pygfx(cmap_lib.Colormap("viridis")).texture.data)
 
     # test changing transform
     cmap_transform = np.random.rand(10)
@@ -206,7 +207,7 @@ def test_sizes(sizes):
         assert isinstance(graphic.sizes, VertexPointSizes)
         assert isinstance(graphic._sizes, VertexPointSizes)
         assert len(data) == len(graphic.sizes)
-        assert graphic.world_object.material.size_mode == pygfx.SizeMode.vertex
+        assert graphic.world_object.material.size_mode == pygfxdawn.SizeMode.vertex
 
         npt.assert_almost_equal(graphic.sizes.value, sizes)
         npt.assert_almost_equal(
@@ -215,7 +216,7 @@ def test_sizes(sizes):
     else:
         assert isinstance(graphic.sizes, float)
         assert isinstance(graphic._sizes, UniformSize)
-        assert graphic.world_object.material.size_mode == pygfx.SizeMode.uniform
+        assert graphic.world_object.material.size_mode == pygfxdawn.SizeMode.uniform
 
         assert graphic.sizes == graphic._sizes.value == sizes
 
@@ -233,7 +234,7 @@ def test_sizes(sizes):
     graphic.sizes = new_sizes
 
     assert isinstance(graphic.sizes, VertexPointSizes)
-    assert graphic.world_object.material.size_mode == pygfx.SizeMode.vertex
+    assert graphic.world_object.material.size_mode == pygfxdawn.SizeMode.vertex
     assert graphic.world_object.geometry.sizes is graphic.sizes._fpl_buffer
 
 
@@ -261,8 +262,8 @@ def test_thickness(thickness):
 
     # the thin line material is selected via the `thin` flag, not the thickness value
     assert not graphic.thin
-    assert isinstance(graphic.world_object.material, pygfx.LineMaterial)
-    assert not isinstance(graphic.world_object.material, pygfx.LineThinMaterial)
+    assert isinstance(graphic.world_object.material, pygfxdawn.LineMaterial)
+    assert not isinstance(graphic.world_object.material, pygfxdawn.LineThinMaterial)
 
 
 @pytest.mark.parametrize(
@@ -297,22 +298,22 @@ def test_thin():
     # non-thin by default
     graphic = fig[0, 0].add_line(data=data, thickness=5.0)
     assert graphic.thin is False
-    assert not isinstance(graphic.world_object.material, pygfx.LineThinMaterial)
+    assert not isinstance(graphic.world_object.material, pygfxdawn.LineThinMaterial)
 
     # the material is swapped when toggling `thin` after creation, keeping the geometry
     geometry = graphic.world_object.geometry
     graphic.thin = True
     assert graphic.thin is True
-    assert isinstance(graphic.world_object.material, pygfx.LineThinMaterial)
+    assert isinstance(graphic.world_object.material, pygfxdawn.LineThinMaterial)
     assert graphic.world_object.geometry is geometry
 
     graphic.thin = False
-    assert not isinstance(graphic.world_object.material, pygfx.LineThinMaterial)
-    assert isinstance(graphic.world_object.material, pygfx.LineMaterial)
+    assert not isinstance(graphic.world_object.material, pygfxdawn.LineThinMaterial)
+    assert isinstance(graphic.world_object.material, pygfxdawn.LineMaterial)
 
     # can also be set at construction
     thin_graphic = fig[0, 0].add_line(data=data, thin=True)
-    assert isinstance(thin_graphic.world_object.material, pygfx.LineThinMaterial)
+    assert isinstance(thin_graphic.world_object.material, pygfxdawn.LineThinMaterial)
 
 
 def test_thin_ignores_dash_pattern_warns():
@@ -345,7 +346,7 @@ def test_size_space(graphic_type, size_space):
     if size_space is None:
         size_space = "screen"  # default space
 
-    # size_space is really an alias for pygfx.utils.enums.CoordSpace
+    # size_space is really an alias for pygfxdawn.utils.enums.CoordSpace
     if graphic_type == "line":
         graphic = fig[0, 0].add_line(data=data, **kwargs)
 

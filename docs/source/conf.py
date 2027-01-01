@@ -9,8 +9,8 @@ import os
 # otherwise fpl tries to select glfw canvas
 os.environ["WGPU_FORCE_OFFSCREEN"] = "1"
 
-import fastplotlib
-from pygfx.utils.gallery_scraper import find_examples_for_gallery
+import fastplotlibdawn
+from pygfxdawn.utils.gallery_scraper import find_examples_for_gallery
 from pathlib import Path
 import sys
 from sphinx_gallery.sorting import ExplicitOrder
@@ -28,10 +28,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = "fastplotlib"
+project = "fastplotlibdawn"
 copyright = "2022-2026, Kushal Kolar, Caitlin Lewis"
 author = "Kushal Kolar, Caitlin Lewis"
-release = fastplotlib.__version__
+release = fastplotlibdawn.__version__
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -54,8 +54,8 @@ sphinx_gallery_conf = {
     "gallery_dirs": "_gallery",
     "notebook_extensions": {},  # remove the download notebook button
     "backreferences_dir": "_gallery/backreferences",
-    "doc_module": ("fastplotlib",),
-    "image_scrapers": ("pygfx",),
+    "doc_module": ("fastplotlibdawn",),
+    "image_scrapers": ("pygfxdawn",),
     "remove_config_comments": True,
     "subsection_order": ExplicitOrder(
         [
@@ -144,9 +144,9 @@ autodoc_preserve_defaults = True
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "numpy": ("https://numpy.org/doc/stable", None),
-    "pygfx": ("https://docs.pygfx.org/stable", None),
+    "pygfxdawn": ("https://docs.pygfx.org/stable", None),
     "cmap": ("https://cmap-docs.readthedocs.io/en/stable", None),
     "wgpu": ("https://wgpu-py.readthedocs.io/en/latest", None),
-    "rendercanvas": ("https://rendercanvas.readthedocs.io/stable/", None),
-    # "fastplotlib": ("https://www.fastplotlib.org/", None),
+    "rendercanvasdawn": ("https://rendercanvas.readthedocs.io/stable/", None),
+    # "fastplotlibdawn": ("https://www.fastplotlib.org/", None),
 }

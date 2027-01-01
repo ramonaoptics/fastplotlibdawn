@@ -2,7 +2,7 @@
 ImGUI Basics
 ============
 
-Basic examples demonstrating how to use imgui in fastplotlib.
+Basic examples demonstrating how to use imgui in fastplotlibdawn.
 
 See the imgui docs for extensive examples on how to create all UI elements: https://pyimgui.readthedocs.io/en/latest/reference/imgui.core.html#imgui.core.begin_combo
 """
@@ -11,10 +11,10 @@ See the imgui docs for extensive examples on how to create all UI elements: http
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # subclass from ImguiWindow to make a custom ImGUI Window to place inside the figure!
-from fastplotlib.ui import ImguiWindow
+from fastplotlibdawn.ui import ImguiWindow
 from imgui_bundle import imgui
 
 # make some initial data

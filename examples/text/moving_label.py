@@ -9,7 +9,7 @@ A TextGraphic that labels a point on a line and another TextGraphic that moves a
 # sphinx_gallery_pygfx_docs = 'animate 10s'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # create a sinc wave
 xs = np.linspace(-2 * np.pi, 2 * np.pi, 200)

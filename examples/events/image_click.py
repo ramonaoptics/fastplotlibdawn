@@ -8,8 +8,8 @@ Example showing how to use a click event on an image.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 import imageio.v3 as iio
 
 data = iio.imread("imageio:camera.png")
@@ -26,7 +26,7 @@ figure.show()
 
 # adding a click event, we can also use decorators to add event handlers
 @image.add_event_handler("click")
-def click_event(ev: pygfx.PointerEvent):
+def click_event(ev: pygfxdawn.PointerEvent):
     # get the click location in screen coordinates
     xy = (ev.x, ev.y)
 

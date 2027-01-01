@@ -5,7 +5,7 @@ imgui UIs
 the same UI code runs on every GUI backend: glfw, Qt, wx, and jupyter.
 
 imgui support requires ``imgui-bundle``, see the installation section of the user guide. When ``imgui-bundle`` is
-installed ``fastplotlib.Figure`` is an ``ImguiFigure``, and every subplot gets a toolbar and a standard right-click
+installed ``fastplotlibdawn.Figure`` is an ``ImguiFigure``, and every subplot gets a toolbar and a standard right-click
 menu.
 
 There are two things you can add to a ``Figure``:
@@ -24,7 +24,7 @@ canvas, and the user can move, resize, and collapse it. The function draws the i
 render, the object it is added to is an optional argument::
 
     import numpy as np
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     from imgui_bundle import imgui
 
     figure = fpl.Figure(size=(700, 560))
@@ -110,7 +110,7 @@ Subclassing ``ImguiWindow``
 Subclass ``ImguiWindow`` and implement ``update()`` when you need something more complex, such as a UI that keeps
 state. Pass what the UI needs into ``__init__``, an instance is not bound to a Figure until it is added::
 
-    from fastplotlib.ui import ImguiWindow
+    from fastplotlibdawn.ui import ImguiWindow
 
     class Controls(ImguiWindow):
         def __init__(self, line):
@@ -132,10 +132,10 @@ state. Pass what the UI needs into ``__init__``, an instance is not bound to a F
 Within ``update()`` the window's pixel rect is available as ``x``, ``y``, ``width``, and ``height``. ``size`` is
 settable, and setting it on an edge or toolbar window triggers a re-layout of the Figure.
 
-``fastplotlib.ui.ChangeFlag`` is useful when several elements modify the same thing. It is a bool that stays ``True``
+``fastplotlibdawn.ui.ChangeFlag`` is useful when several elements modify the same thing. It is a bool that stays ``True``
 once it has been set to ``True``::
 
-    from fastplotlib.ui import ChangeFlag
+    from fastplotlibdawn.ui import ChangeFlag
 
     changed = ChangeFlag(False)
     changed.value, vmin = imgui.slider_float("vmin", v=image.vmin, v_min=0, v_max=255)
@@ -200,7 +200,7 @@ Subclass ``ImguiPopup`` and implement ``update()``, which contains only the imgu
 are what the popup was opened on, ``graphic`` is ``None`` if the click was not on a graphic, and ``parent`` is the
 object the popup is set on::
 
-    from fastplotlib.ui import ImguiPopup
+    from fastplotlibdawn.ui import ImguiPopup
 
     class MyPopup(ImguiPopup):
         def update(self):
@@ -213,7 +213,7 @@ object the popup is set on::
 
 To keep the standard items, subclass ``StandardRightClickMenu`` and call ``super().update()``::
 
-    from fastplotlib.ui import StandardRightClickMenu
+    from fastplotlibdawn.ui import StandardRightClickMenu
 
     class MyMenu(StandardRightClickMenu):
         def update(self):
@@ -256,7 +256,7 @@ Built-in imgui UIs
   colormap picker, gamma, and an optional precomputed histogram. The handles drive ``vmin`` and ``vmax`` on an image
   and ``cmap_range`` on a line or scatter::
 
-      from fastplotlib.ui import ImguiColorbar
+      from fastplotlibdawn.ui import ImguiColorbar
 
       colorbar = ImguiColorbar(graphics=image, histogram=np.histogram(data, bins=100))
       figure[0, 0].add_imgui_window(colorbar, location="right", size=100)
@@ -264,7 +264,7 @@ Built-in imgui UIs
 Writing imgui elements
 ----------------------
 
-fastplotlib does not wrap imgui, you call ``imgui_bundle`` directly, so any imgui element can be used. The
+fastplotlibdawn does not wrap imgui, you call ``imgui_bundle`` directly, so any imgui element can be used. The
 :doc:`imgui element reference </imgui/reference/index>` documents each element as it exists in ``imgui_bundle``, with
 its signature, its arguments, its flags, and an example of what it looks like.
 

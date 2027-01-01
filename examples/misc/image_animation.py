@@ -8,7 +8,7 @@ Example showing updating a single plot with new random 512x512 data.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 data = np.random.rand(512, 512)

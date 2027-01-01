@@ -9,7 +9,7 @@ Display a scatter using an image as the points. These are also called sprites.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 

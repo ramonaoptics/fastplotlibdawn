@@ -8,7 +8,7 @@ Draw infinite vertical and horizontal lines to mark positions on a plot.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 figure = fpl.Figure(size=(700, 560))

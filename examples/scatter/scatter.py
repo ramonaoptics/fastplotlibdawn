@@ -8,7 +8,7 @@ Example showing scatter plot.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 figure = fpl.Figure(size=(700, 560))

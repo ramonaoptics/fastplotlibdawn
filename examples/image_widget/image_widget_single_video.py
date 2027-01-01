@@ -8,7 +8,7 @@ Example showing how to scroll through one or more videos using the ImageWidget
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'animate 6s 20fps'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 import numpy as np
 

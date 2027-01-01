@@ -9,7 +9,7 @@ An example with polygons.
 # test_example = True
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 from cmap import Colormap
 

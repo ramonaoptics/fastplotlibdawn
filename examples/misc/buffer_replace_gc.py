@@ -13,8 +13,8 @@ Use while monitoring VRAM usage with nvidia-smi
 
 from typing import Literal
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiWindow
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiWindow
 from imgui_bundle import imgui
 
 

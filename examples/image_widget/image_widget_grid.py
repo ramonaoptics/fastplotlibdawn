@@ -5,7 +5,7 @@ Image widget grid
 Example showing how to view multiple images in an ImageWidget
 """
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 # test_example = true

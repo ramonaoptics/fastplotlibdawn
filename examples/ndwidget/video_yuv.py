@@ -17,7 +17,7 @@ zoom into an edge where the color changes rapidly over space to see the differen
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'code'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from asyncvideo import AsyncVideoReader
 from imageio.core import Request
 

@@ -1,15 +1,28 @@
+# fastplotlibdawn
+
+`fastplotlibdawn` is a fork of [fastplotlib](https://github.com/fastplotlib/fastplotlib) that runs on
+[Dawn](https://dawn.googlesource.com/dawn), Google's WebGPU implementation,
+through [wgpudawn](https://github.com/hmaarrfk/wgpudawn) instead of wgpu-py.
+All credit for the design and nearly all of the code goes to the authors of
+fastplotlib.
+
+* The API is that of fastplotlib; only the name of the package differs:
+  `import fastplotlibdawn as fpl`. Its [documentation](https://www.fastplotlib.org) applies.
+* It can be installed next to `fastplotlib`: the two share no modules.
+* It is one of four packages that are made to be used together: `wgpudawn`,
+  `rendercanvasdawn`, `pygfxdawn` and `fastplotlibdawn`. Do not mix them with
+  objects from `wgpu`, `rendercanvas`, `pygfx` or `fastplotlib`.
+* It needs Python 3.14 or newer.
+
+The rest of this page is the README of fastplotlib, with the names changed.
+
+---
+
 <p align="center">
 <img src="https://github.com/fastplotlib/fastplotlib/blob/main/docs/source/fastplotlib_logo.svg" height="220" alt="logo">
 </p>
 
 ---
-
-<p align="center">
-  <a href="https://github.com/fastplotlib/fastplotlib/actions/workflows/ci.yml"><img src="https://github.com/fastplotlib/fastplotlib/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://badge.fury.io/py/fastplotlib"><img src="https://badge.fury.io/py/fastplotlib.svg" alt="PyPI version"></a>
-  <a href="https://fastplotlib.org/ver/dev/"><img src="https://github.com/fastplotlib/fastplotlib/actions/workflows/docs-deploy.yml/badge.svg" alt="Deploy docs"></a>
-  <a href="https://zenodo.org/doi/10.5281/zenodo.13365890"><img src="https://zenodo.org/badge/485481453.svg" alt="DOI"></a>
-</p>
 
 <p align="center">
   <a href="https://github.com/fastplotlib/fastplotlib#installation"><b>Installation</b></a> |
@@ -19,16 +32,16 @@
   <a href="https://github.com/kushalkolar/fastplotlib#heart-contributing"><b>Contributing</b></a>
 </p>
 
-Next-gen plotting library built using the [`pygfx`](https://github.com/pygfx/pygfx) rendering engine that utilizes [Vulkan](https://en.wikipedia.org/wiki/Vulkan), [DX12](https://en.wikipedia.org/wiki/DirectX#DirectX_12), or [Metal](https://developer.apple.com/metal/) via WGPU, so it is very fast! `fastplotlib` is an expressive plotting library that enables rapid prototyping for large scale exploratory scientific visualization.
+Next-gen plotting library built using the [`pygfxdawn`](https://github.com/pygfx/pygfx) rendering engine that utilizes [Vulkan](https://en.wikipedia.org/wiki/Vulkan), [DX12](https://en.wikipedia.org/wiki/DirectX#DirectX_12), or [Metal](https://developer.apple.com/metal/) via WGPU, so it is very fast! `fastplotlibdawn` is an expressive plotting library that enables rapid prototyping for large scale exploratory scientific visualization.
 
 <div align="center">
   <img src=https://github.com/user-attachments/assets/5c6bede6-e0cb-4867-bb9b-f86cc5e98619 width="1000" /> 
 </div>
 
 > **Note:**
-> `fastplotlib` is currently in the **late alpha stage**, but you're welcome to use it or contribute! See our [Roadmap](https://github.com/kushalkolar/fastplotlib/issues/55). Also, see this for a discussion on API stability: https://github.com/fastplotlib/fastplotlib/issues/121
+> `fastplotlibdawn` is currently in the **late alpha stage**, but you're welcome to use it or contribute! See our [Roadmap](https://github.com/kushalkolar/fastplotlib/issues/55). Also, see this for a discussion on API stability: https://github.com/fastplotlib/fastplotlib/issues/121
 
-# What are *some* things I can do with `fastplotlib`?
+# What are *some* things I can do with `fastplotlibdawn`?
 
 - GPU-accelerated visualization
 
@@ -44,14 +57,14 @@ Next-gen plotting library built using the [`pygfx`](https://github.com/pygfx/pyg
 
 # Supported frameworks
 
-`fastplotlib` can run on anything that [`pygfx`](https://github.com/pygfx/pygfx) can also run, this includes:
+`fastplotlibdawn` can run on anything that [`pygfxdawn`](https://github.com/pygfx/pygfx) can also run, this includes:
 
 :heavy_check_mark: `Jupyter lab`, using [`jupyter_rfb`](https://github.com/vispy/jupyter_rfb)\
 :heavy_check_mark: `PyQt` and `PySide`\
 :heavy_check_mark: `glfw`\
 :heavy_check_mark: `wxPython`
 
-Write your code once and run it anywhere. Whether you are using `Qt`, `glfw`, `jupyter lab`, or doing offscreen rendering, `fastplotlib` works across all major platforms (Linux, Windows, Mac OS X) :smile: See the [FAQ](https://www.fastplotlib.org/ver/dev/user_guide/faq.html) for more details on where and how you can use `fastplotlib`.
+Write your code once and run it anywhere. Whether you are using `Qt`, `glfw`, `jupyter lab`, or doing offscreen rendering, `fastplotlibdawn` works across all major platforms (Linux, Windows, Mac OS X) :smile: See the [FAQ](https://www.fastplotlib.org/ver/dev/user_guide/faq.html) for more details on where and how you can use `fastplotlibdawn`.
 
 # Documentation
 
@@ -67,27 +80,27 @@ To install use pip:
 
 Without jupyterlab support, install desired GUI framework such as glfw, PyQt6, or PySide6 separately.
 
-    pip install -U "fastplotlib[imgui]"
+    pip install -U "fastplotlibdawn[imgui]"
 
 With jupyterlab support.
 
-    pip install -U "fastplotlib[notebook,imgui]"
+    pip install -U "fastplotlibdawn[notebook,imgui]"
 
 ### Without imgui
 
 Minimal, install desired GUI library such as PyQt6, PySide6, or glfw separately.
 
-    pip install fastplotlib
+    pip install fastplotlibdawn
 
 With jupyterlab support only.
 
-    pip install -U "fastplotlib[notebook]"
+    pip install -U "fastplotlibdawn[notebook]"
 
 Fastplotlib is also available on conda-forge. For imgui support you will need to separately install `imgui-bundle`, and for jupyterlab you will need to install `jupyter-rfb` and `simplejpeg` which are all available on conda-forge.
 
 
 > **Note:**
-> `fastplotlib` and `pygfx` are fast evolving projects, the version available through pip might be outdated, you will need to follow the "For developers" instructions below if you want the latest features. You can find the release history here: https://github.com/fastplotlib/fastplotlib/releases
+> `fastplotlibdawn` and `pygfxdawn` are fast evolving projects, the version available through pip might be outdated, you will need to follow the "For developers" instructions below if you want the latest features. You can find the release history here: https://github.com/fastplotlib/fastplotlib/releases
 
 ### For developers
 
@@ -95,12 +108,12 @@ Make sure you have [git-lfs](https://github.com/git-lfs/git-lfs#installing) inst
 
 ```bash
 git clone https://github.com/fastplotlib/fastplotlib.git
-cd fastplotlib
+cd fastplotlibdawn
 
 # install all extras in place
 pip install -e ".[notebook,docs,tests,imgui]"
 
-# install latest pygfx
+# install latest pygfxdawn
 pip install git+https://github.com/pygfx/pygfx.git@main
 ```
 
@@ -112,7 +125,7 @@ Examples gallery: http://fastplotlib.org/ver/dev/_gallery/index.html
 
 User guide: http://fastplotlib.org/ver/dev/user_guide/guide.html
 
-`fastplotlib` code is identical across notebook (`jupyterlab`), and desktop use with `Qt`/`PySide` or `glfw`. 
+`fastplotlibdawn` code is identical across notebook (`jupyterlab`), and desktop use with `Qt`/`PySide` or `glfw`. 
 
 **Notebooks**
 
@@ -142,11 +155,11 @@ You can also take a look at our [**Roadmap for 2026**](https://github.com/fastpl
 
 - [**Amol Pasarkar**](https://github.com/apasarkar)
 
-A special thanks to all of the `pygfx` developers and the amazing work they have done. 
+A special thanks to all of the `pygfxdawn` developers and the amazing work they have done. 
 
 # Sponsors and Scientific Collaborators
 
-Fastplotlib is free and open source. We would like to thank the following institutions for helping to support fastplotlib over the past few years.
+Fastplotlib is free and open source. We would like to thank the following institutions for helping to support fastplotlibdawn over the past few years.
 
 - UNC Chapel Hill, Giovannucci Lab & Hantman Lab
 - NYU & Flatiron Institute CCN, Williams lab & Chklovskii Lab

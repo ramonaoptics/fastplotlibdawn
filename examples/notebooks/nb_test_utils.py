@@ -5,7 +5,7 @@ from pathlib import Path
 import imageio.v3 as iio
 import numpy as np
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # make dirs for screenshots and diffs
 current_dir = Path(__file__).parent
@@ -107,7 +107,7 @@ def plot_test(name, fig: fpl.Figure):
     for subplot in fig:
         subplot.viewport.render(subplot.scene, subplot.camera)
 
-    # flush pygfx renderer
+    # flush pygfxdawn renderer
     fig.renderer.flush()
 
     if fpl.IMGUI:

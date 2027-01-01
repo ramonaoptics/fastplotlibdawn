@@ -12,8 +12,8 @@ static fields, no electrodynamics or magnetic field effects are taken into accou
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 
 # based on vacuum permittivity, 1/4πε from wikipedia: https://en.wikipedia.org/wiki/Coulomb%27s_law#Coulomb_constant
@@ -120,7 +120,7 @@ is_moving = False
 particle_index = None
 # interact with particles by moving them with mouse
 @particles.add_event_handler("pointer_down")
-def start_drag(ev: pygfx.PointerEvent):
+def start_drag(ev: pygfxdawn.PointerEvent):
     global is_moving
     global particle_index
 
@@ -160,7 +160,7 @@ def move_point(ev):
 
 
 @figure.renderer.add_event_handler("pointer_up")
-def end_drag(ev: pygfx.PointerEvent):
+def end_drag(ev: pygfxdawn.PointerEvent):
     global is_moving
     global particle_index
 

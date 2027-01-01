@@ -18,7 +18,7 @@ rapidly over space, such as the astronaut's patch.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 from skimage.color import rgb2ycbcr
 import imageio.v3 as iio

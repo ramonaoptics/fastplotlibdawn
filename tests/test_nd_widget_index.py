@@ -2,12 +2,12 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 if not fpl.IMGUI:
     pytest.skip("NDWidget requires imgui-bundle", allow_module_level=True)
 
-from fastplotlib.widgets.nd_widget._index import (
+from fastplotlibdawn.widgets.nd_widget._index import (
     AutoRangeContinuous,
     RangeContinuous,
     ReferenceIndices,

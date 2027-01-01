@@ -10,11 +10,11 @@ import os
 import platform
 import numpy as np
 import imageio.v3 as iio
-import pygfx
-import fastplotlib as fpl
+import pygfxdawn
+import fastplotlibdawn as fpl
 
 MAX_TEXTURE_SIZE = 2048
-pygfx.renderers.wgpu.set_wgpu_limits(**{"max-texture-dimension-2d": MAX_TEXTURE_SIZE})
+pygfxdawn.renderers.wgpu.set_wgpu_limits(**{"max-texture-dimension-2d": MAX_TEXTURE_SIZE})
 
 from .testutils import (
     ROOT,
@@ -63,7 +63,7 @@ def test_examples_run(module, prep_environment):
 @pytest.fixture
 def prep_environment():
     """Force the offscreen canvas to be selected by the auto gui module."""
-    # Make that examples using rendercanvas.auto, will use the offscreen backend
+    # Make that examples using rendercanvasdawn.auto, will use the offscreen backend
     os.environ["RENDERCANVAS_FORCE_OFFSCREEN"] = "true"
     # Disable ppaa on the renderer by default. Otherwise all screenshots change when the ppaa shaders are updated.
     os.environ["PYGFX_DEFAULT_PPAA"] = "none"

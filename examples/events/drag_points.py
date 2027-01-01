@@ -12,8 +12,8 @@ data of the other graphic is also changed simultaneously since they use the same
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 xs = np.linspace(0, 2 * np.pi, 10)
 ys = np.sin(xs)
@@ -33,7 +33,7 @@ vertex_index = None
 
 
 @scatter.add_event_handler("pointer_down")
-def start_drag(ev: pygfx.PointerEvent):
+def start_drag(ev: pygfxdawn.PointerEvent):
     global is_moving
     global vertex_index
 
@@ -76,7 +76,7 @@ def move_point(ev):
 
 
 @figure.renderer.add_event_handler("pointer_up")
-def end_drag(ev: pygfx.PointerEvent):
+def end_drag(ev: pygfxdawn.PointerEvent):
     global is_moving
     global vertex_index
 

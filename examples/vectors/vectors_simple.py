@@ -10,7 +10,7 @@ Simple example with vectors. Similar to matplotlib quiver.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 figure = fpl.Figure(size=(700, 700))
 

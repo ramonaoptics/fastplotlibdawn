@@ -10,8 +10,8 @@ its own legend item, and the item follows the graphic, so recoloring the sine re
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import Legend
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import Legend
 
 figure = fpl.Figure(size=(700, 560))
 

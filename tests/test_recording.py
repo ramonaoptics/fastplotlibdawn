@@ -4,8 +4,8 @@ import av
 import numpy as np
 import pytest
 
-import fastplotlib as fpl
-from fastplotlib.utils._video_writer import VideoWriter
+import fastplotlibdawn as fpl
+from fastplotlibdawn.utils._video_writer import VideoWriter
 
 N_FRAMES = 10
 CANVAS_SIZE = (500, 300)  # width, height
@@ -264,7 +264,7 @@ def test_record_includes_imgui(tmp_path):
 
     recorded = decode(tmp_path / "test.mp4")[-1].to_ndarray(format="rgb24")
 
-    # renderer snapshot only has the pygfx render, no imgui
+    # renderer snapshot only has the pygfxdawn render, no imgui
     snapshot = fig.export_numpy(rgb=True)[: recorded.shape[0], : recorded.shape[1]]
 
     # toolbar is at the bottom of the subplot, it should be in the recording but not in the snapshot
@@ -277,11 +277,11 @@ def test_record_includes_imgui(tmp_path):
 
 
 def test_record_default_directory(tmp_path, monkeypatch):
-    # default directory is ~/fastplotlib-recordings, point home at tmp_path so nothing is written to the real home
+    # default directory is ~/fastplotlibdawn-recordings, point home at tmp_path so nothing is written to the real home
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
 
-    assert fpl.Figure.config.start_recording.directory == "~/fastplotlib-recordings"
+    assert fpl.Figure.config.start_recording.directory == "~/fastplotlibdawn-recordings"
 
     fig = make_figure()
 
@@ -289,7 +289,7 @@ def test_record_default_directory(tmp_path, monkeypatch):
     fig.canvas.draw()
     fig.stop_recording()
 
-    files = list((tmp_path / "fastplotlib-recordings").glob("fastplotlib_*.mp4"))
+    files = list((tmp_path / "fastplotlibdawn-recordings").glob("fastplotlib_*.mp4"))
     assert len(files) == 1
 
 

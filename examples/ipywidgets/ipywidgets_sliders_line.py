@@ -9,7 +9,7 @@ Example with ipywidgets sliders to change a sine wave and view the frequency spe
 # sphinx_gallery_pygfx_docs = 'code'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from ipywidgets import FloatSlider, Checkbox, VBox
 
 
@@ -86,6 +86,6 @@ def update(*args):
 for slider in [slider_freq, slider_ampl, slider_noise]:
     slider.observe(update, "value")
 
-# display the fastplotlib figure and ipywidgets in a VBox (vertically stacked)
+# display the fastplotlibdawn figure and ipywidgets in a VBox (vertically stacked)
 # figure.show() just returns an ipywidget object
 VBox([figure.show(), slider_freq, slider_ampl, slider_noise, checkbox_autoscale])

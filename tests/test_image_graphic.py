@@ -2,11 +2,11 @@ import numpy as np
 from numpy import testing as npt
 import imageio.v3 as iio
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import GraphicFeatureEvent
-from fastplotlib.utils import make_colors
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import GraphicFeatureEvent
+from fastplotlibdawn.utils import make_colors
 
 GRAY_IMAGE = iio.imread("imageio:camera.png")
 RGB_IMAGE = iio.imread("imageio:astronaut.png")
@@ -88,9 +88,9 @@ def test_gray():
     # the entire image should be in the single Texture buffer
     npt.assert_almost_equal(ig.data.buffer[0, 0].data, GRAY_IMAGE)
 
-    assert isinstance(ig._material, pygfx.ImageBasicMaterial)
-    assert isinstance(ig._material.map, pygfx.TextureMap)
-    assert isinstance(ig._material.map.texture, pygfx.Texture)
+    assert isinstance(ig._material, pygfxdawn.ImageBasicMaterial)
+    assert isinstance(ig._material.map, pygfxdawn.TextureMap)
+    assert isinstance(ig._material.map.texture, pygfxdawn.Texture)
 
     ig.cmap = "viridis"
     assert ig.cmap == "viridis"

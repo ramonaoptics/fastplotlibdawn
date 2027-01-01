@@ -10,8 +10,8 @@ Identical to the Unit Circle example but you can change the angular frequencies 
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiWindow
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiWindow
 from imgui_bundle import imgui
 
 

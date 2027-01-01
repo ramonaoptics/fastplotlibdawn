@@ -12,7 +12,7 @@ This example plots two images and their histograms in separate subplots
 
 import numpy as np
 import imageio.v3 as iio
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # load images
 img1 = iio.imread("imageio:astronaut.png")

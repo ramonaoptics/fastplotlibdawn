@@ -1654,7 +1654,7 @@ its title bar.
         imgui.open_popup("About")
 
     if imgui.begin_popup_modal("About", True)[0]:
-        imgui.text("fastplotlib")
+        imgui.text("fastplotlibdawn")
         imgui.end_popup()
 
 close_current_popup
@@ -2200,7 +2200,7 @@ none
 Windows
 -------
 
-In fastplotlib the window is created for you, ``ImguiWindow.update()`` draws into it. These are for a window you create
+In fastplotlibdawn the window is created for you, ``ImguiWindow.update()`` draws into it. These are for a window you create
 yourself, inside an overridden ``ImguiWindow.draw()``.
 
 begin
@@ -2467,7 +2467,7 @@ Style and ids
 -------------
 
 Every push has a matching pop. A push that is not popped leaks into everything drawn afterwards, including elements
-that fastplotlib draws.
+that fastplotlibdawn draws.
 
 push_id
 ^^^^^^^
@@ -3022,7 +3022,7 @@ get_io
 .. imgui-signature:: get_io
 
 The imgui io structure. ``want_capture_mouse`` is the field to know about: it is ``True`` while imgui is using the
-pointer, and fastplotlib relies on it to keep clicks on a UI from reaching the plot.
+pointer, and fastplotlibdawn relies on it to keep clicks on a UI from reaching the plot.
 
 **Parameters**
 
@@ -3042,7 +3042,7 @@ Plots
 -----
 
 These draw a small line plot or histogram from an array of values, for a preview next to the controls. They are not a
-plotting library, a fastplotlib subplot is.
+plotting library, a fastplotlibdawn subplot is.
 
 ``values`` must be a contiguous ``float32`` array.
 

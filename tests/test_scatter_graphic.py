@@ -2,10 +2,10 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import (
     UniformMarker,
     VertexMarkers,
     VertexColors,
@@ -14,8 +14,8 @@ from fastplotlib.graphics.features import (
     TextureArray,
 )
 
-from fastplotlib.graphics.features._scatter import marker_names
-from fastplotlib.graphics.features import GraphicFeatureEvent
+from fastplotlibdawn.graphics.features._scatter import marker_names
+from fastplotlibdawn.graphics.features import GraphicFeatureEvent
 from .utils import (
     generate_positions_spiral_data,
     generate_color_inputs,
@@ -54,8 +54,8 @@ def test_uniform_markers(marker):
 
     marker_full_name = marker_names.get(marker)
 
-    assert isinstance(scatter.world_object.material, pygfx.PointsMarkerMaterial)
-    assert scatter.world_object.material.marker_mode == pygfx.MarkerMode.uniform
+    assert isinstance(scatter.world_object.material, pygfxdawn.PointsMarkerMaterial)
+    assert scatter.world_object.material.marker_mode == pygfxdawn.MarkerMode.uniform
     assert isinstance(scatter._markers, UniformMarker)
 
     assert scatter.markers == marker_full_name
@@ -64,10 +64,10 @@ def test_uniform_markers(marker):
     # test changes and event
     scatter.add_event_handler(event_handler, "markers")
     scatter.markers = "o"
-    assert scatter.markers == pygfx.MarkerShape.circle
-    assert scatter.world_object.material.marker == pygfx.MarkerShape.circle
+    assert scatter.markers == pygfxdawn.MarkerShape.circle
+    assert scatter.world_object.material.marker == pygfxdawn.MarkerShape.circle
 
-    check_event(scatter, "markers", pygfx.MarkerShape.circle)
+    check_event(scatter, "markers", pygfxdawn.MarkerShape.circle)
 
 
 def test_uniform_custom_sdf():
@@ -108,7 +108,7 @@ def test_edge_colors(edge_colors):
     )
 
     assert isinstance(scatter._edge_colors, VertexColors)
-    assert scatter.world_object.material.edge_color_mode == pygfx.ColorMode.vertex
+    assert scatter.world_object.material.edge_color_mode == pygfxdawn.ColorMode.vertex
     assert scatter.world_object.geometry.edge_colors is scatter.edge_colors._fpl_buffer
 
     npt.assert_almost_equal(scatter.edge_colors.value, MULTI_COLORS_TRUTH)
@@ -135,18 +135,18 @@ def test_uniform_edge_colors(edge_color):
     )
 
     assert isinstance(scatter._edge_colors, UniformEdgeColor)
-    assert scatter.edge_colors == pygfx.Color(edge_color)
-    assert scatter.world_object.material.edge_color_mode == pygfx.ColorMode.uniform
-    assert scatter.world_object.material.edge_color == pygfx.Color(edge_color)
+    assert scatter.edge_colors == pygfxdawn.Color(edge_color)
+    assert scatter.world_object.material.edge_color_mode == pygfxdawn.ColorMode.uniform
+    assert scatter.world_object.material.edge_color == pygfxdawn.Color(edge_color)
 
     # test changes and event
     scatter.add_event_handler(event_handler, "edge_colors")
     scatter.edge_colors = "g"
 
-    assert scatter.edge_colors == pygfx.Color("g")
-    assert scatter.world_object.material.edge_color == pygfx.Color("g")
+    assert scatter.edge_colors == pygfxdawn.Color("g")
+    assert scatter.world_object.material.edge_color == pygfxdawn.Color("g")
 
-    check_event(scatter, "edge_colors", pygfx.Color("g"))
+    check_event(scatter, "edge_colors", pygfxdawn.Color("g"))
 
 
 @pytest.mark.parametrize("edge_width", [0.0, 0.5, 1.0, 5.0])
@@ -217,7 +217,7 @@ def test_sprite():
 
     # make sure the image is a fpl TextureArray
     assert isinstance(scatter.image, TextureArray)
-    # make sure the sprite is the TextureArray buffer, i.e. a pygfx.Texture
+    # make sure the sprite is the TextureArray buffer, i.e. a pygfxdawn.Texture
     assert scatter.world_object.material.sprite is scatter.image.buffer[0, 0]
     assert scatter.image.buffer.size == 1
 

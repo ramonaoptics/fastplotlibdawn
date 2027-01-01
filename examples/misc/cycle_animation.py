@@ -8,7 +8,7 @@ Example showing animation with a scatter plot.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # create a random distribution of 10,000 xyz coordinates

@@ -2,10 +2,10 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import VertexColors, GraphicFeatureEvent
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import VertexColors, GraphicFeatureEvent
 from .utils import (
     generate_slice_indices,
     generate_color_inputs,
@@ -36,7 +36,7 @@ def event_handler(ev):
 )
 def test_create_buffer(color_input):
     colors = VertexColors(colors=color_input, n_colors=10)
-    truth = np.repeat([pygfx.Color(color_input)], 10, axis=0)
+    truth = np.repeat([pygfxdawn.Color(color_input)], 10, axis=0)
     npt.assert_almost_equal(colors[:], truth)
 
 
@@ -212,7 +212,7 @@ def test_slice(color_input, slice_method: dict, test_graphic: bool):
     others = slice_method["others"]
 
     colors[s] = color_input
-    truth = np.repeat([pygfx.Color(color_input)], repeats=len(indices), axis=0)
+    truth = np.repeat([pygfxdawn.Color(color_input)], repeats=len(indices), axis=0)
     # check that correct indices are modified
     npt.assert_almost_equal(colors[s], truth)
     npt.assert_almost_equal(colors[indices], truth)

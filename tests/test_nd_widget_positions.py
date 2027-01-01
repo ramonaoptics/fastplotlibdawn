@@ -6,13 +6,13 @@ from numpy.lib.stride_tricks import sliding_window_view
 import pytest
 from scipy.ndimage import gaussian_filter1d
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 if not fpl.IMGUI:
     pytest.skip("NDWidget requires imgui-bundle", allow_module_level=True)
 
-from fastplotlib.widgets.nd_widget._async import run_sync
-from fastplotlib.widgets.nd_widget._nd_positions import NDPositionsSlicer
+from fastplotlibdawn.widgets.nd_widget._async import run_sync
+from fastplotlibdawn.widgets.nd_widget._nd_positions import NDPositionsSlicer
 
 
 N_FREQS = 5

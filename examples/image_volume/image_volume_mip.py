@@ -9,7 +9,7 @@ View a volume using MIP (Maximum Intensity Projection) rendering.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 voldata = iio.imread("imageio:stent.npz").astype(np.float32)

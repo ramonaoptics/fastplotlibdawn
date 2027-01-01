@@ -2,11 +2,11 @@ import numpy as np
 from numpy import testing as npt
 import imageio.v3 as iio
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import GraphicFeatureEvent
-from fastplotlib.utils import make_colors
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import GraphicFeatureEvent
+from fastplotlibdawn.utils import make_colors
 
 
 # load only first 128 planes because we set a limit for the tests
@@ -89,9 +89,9 @@ def test_gray():
     # the entire image should be in the single Texture buffer
     npt.assert_almost_equal(ig.data.buffer[0, 0, 0].data, SIMPLE_IMAGE)
 
-    assert isinstance(ig._material, pygfx.VolumeMipMaterial)
-    assert isinstance(ig._material.map, pygfx.TextureMap)
-    assert isinstance(ig._material.map.texture, pygfx.Texture)
+    assert isinstance(ig._material, pygfxdawn.VolumeMipMaterial)
+    assert isinstance(ig._material.map, pygfxdawn.TextureMap)
+    assert isinstance(ig._material.map.texture, pygfxdawn.Texture)
 
     ig.cmap = "viridis"
     assert ig.cmap == "viridis"
@@ -137,15 +137,15 @@ def test_gray():
 
     # render modes
     ig.mode = "mip"
-    assert isinstance(ig._material, pygfx.VolumeMipMaterial)
+    assert isinstance(ig._material, pygfxdawn.VolumeMipMaterial)
     for child in ig.world_object.children:
         assert ig._material is child.material
     ig.mode = "minip"
-    assert isinstance(ig._material, pygfx.VolumeMinipMaterial)
+    assert isinstance(ig._material, pygfxdawn.VolumeMinipMaterial)
     for child in ig.world_object.children:
         assert ig._material is child.material
     ig.mode = "iso"
-    assert isinstance(ig._material, pygfx.VolumeIsoMaterial)
+    assert isinstance(ig._material, pygfxdawn.VolumeIsoMaterial)
     for child in ig.world_object.children:
         assert ig._material is child.material
 
@@ -157,7 +157,7 @@ def test_gray():
     assert ig._material.shininess == 40
 
     ig.mode = "slice"
-    assert isinstance(ig._material, pygfx.VolumeSliceMaterial)
+    assert isinstance(ig._material, pygfxdawn.VolumeSliceMaterial)
     for child in ig.world_object.children:
         assert ig._material is child.material
     ig.plane = (0, 0.5, 0.5, -100)

@@ -9,7 +9,7 @@ You can append imgui elements to an existing window, including the subplot toolb
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from imgui_bundle import imgui, icons_fontawesome_6 as fa
 
 figure = fpl.Figure(size=(700, 560))

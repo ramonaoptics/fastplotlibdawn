@@ -2,10 +2,10 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import (
     InfLineAxisData,
     InfLineColors,
     UniformColor,
@@ -31,7 +31,7 @@ def test_axis_construction(axis):
     assert isinstance(graphic._data, InfLineAxisData)
     assert graphic.axis == axis
     assert isinstance(
-        graphic.world_object.material, pygfx.LineInfiniteSegmentMaterial
+        graphic.world_object.material, pygfxdawn.LineInfiniteSegmentMaterial
     )
 
     # two vertices per line
@@ -128,7 +128,7 @@ def test_resize(axis):
 def test_uniform_color():
     graphic = make_inf_line(data=np.arange(4.0), axis="x", colors="gray")
     assert isinstance(graphic._colors, UniformColor)
-    assert graphic.colors == pygfx.Color("gray")
+    assert graphic.colors == pygfxdawn.Color("gray")
 
 
 def test_per_line_colors():
@@ -163,7 +163,7 @@ def test_cmap():
     assert graphic._colors is None
     assert graphic.colors is None
     assert graphic.world_object.material.color_mode == "vertex_map"
-    assert isinstance(graphic.world_object.material.map, pygfx.TextureMap)
+    assert isinstance(graphic.world_object.material.map, pygfxdawn.TextureMap)
 
     # two vertices per line, the default transform spans the colormap
     texcoords = graphic.world_object.geometry.texcoords.data

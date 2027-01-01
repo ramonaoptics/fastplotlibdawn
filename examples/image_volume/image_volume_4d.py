@@ -10,8 +10,8 @@ View 4D data of a volume over time by updating the volume data.
 
 import numpy as np
 from scipy.ndimage import gaussian_filter
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiColorbar
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiColorbar
 
 
 def generate_data(

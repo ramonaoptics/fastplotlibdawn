@@ -2,8 +2,8 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import VertexPositions, GraphicFeatureEvent
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import VertexPositions, GraphicFeatureEvent
 from .utils import (
     generate_slice_indices,
     generate_positions_spiral_data,

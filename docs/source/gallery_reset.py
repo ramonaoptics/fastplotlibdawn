@@ -1,4 +1,4 @@
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 def reset_fastplotlib_style(gallery_conf, fname):

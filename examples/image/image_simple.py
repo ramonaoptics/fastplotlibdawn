@@ -8,7 +8,7 @@ Example showing the simple plot creation with Standard imageio image.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 figure = fpl.Figure(size=(700, 560))

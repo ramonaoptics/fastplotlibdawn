@@ -12,7 +12,7 @@ Polygon animation example that changes the polygon data. Random points are gener
 
 import numpy as np
 from scipy.spatial import ConvexHull
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 def points_to_hull(points) -> np.ndarray:

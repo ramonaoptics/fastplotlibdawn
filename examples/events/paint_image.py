@@ -9,8 +9,8 @@ Click and drag the mouse to paint in the image
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 figure = fpl.Figure(size=(700, 560))
 
@@ -21,7 +21,7 @@ painting = False  # use to toggle painting state
 
 
 @image.add_event_handler("pointer_down")
-def on_pointer_down(ev: pygfx.PointerEvent):
+def on_pointer_down(ev: pygfxdawn.PointerEvent):
     # start painting when mouse button is down
     global painting
 
@@ -39,7 +39,7 @@ def on_pointer_down(ev: pygfx.PointerEvent):
 
 
 @image.add_event_handler("pointer_move")
-def on_pointer_move(ev: pygfx.PointerEvent):
+def on_pointer_move(ev: pygfxdawn.PointerEvent):
     # continue painting when mouse pointer is moved
     global painting
 
@@ -53,7 +53,7 @@ def on_pointer_move(ev: pygfx.PointerEvent):
 
 
 @figure.renderer.add_event_handler("pointer_up")
-def on_pointer_up(ev: pygfx.PointerEvent):
+def on_pointer_up(ev: pygfxdawn.PointerEvent):
     # toggle off painting state
     global painting
     painting = False

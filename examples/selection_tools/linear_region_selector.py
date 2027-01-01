@@ -13,7 +13,7 @@ displaying data where x = f(y). (ex: vertical histograms)
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # names for out subplots

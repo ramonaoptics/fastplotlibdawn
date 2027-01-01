@@ -9,9 +9,9 @@ View a volume using different rendering modes.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiColorbar, ImguiWindow
-from fastplotlib.graphics.features import VOLUME_RENDER_MODES
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiColorbar, ImguiWindow
+from fastplotlibdawn.graphics.features import VOLUME_RENDER_MODES
 import imageio.v3 as iio
 from imgui_bundle import imgui
 

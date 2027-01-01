@@ -6,13 +6,13 @@ from numpy import testing as npt
 import pytest
 from scipy.ndimage import gaussian_filter
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 if not fpl.IMGUI:
     pytest.skip("NDWidget requires imgui-bundle", allow_module_level=True)
 
-from fastplotlib.widgets.nd_widget._async import run_sync
-from fastplotlib.widgets.nd_widget._nd_image import NDImageSlicer
+from fastplotlibdawn.widgets.nd_widget._async import run_sync
+from fastplotlibdawn.widgets.nd_widget._nd_image import NDImageSlicer
 
 
 # zebrafish calcium imaging, [time, plane, row, col] uint8

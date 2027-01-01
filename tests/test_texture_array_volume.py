@@ -2,11 +2,11 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import TextureArrayVolume
-from fastplotlib.graphics.image_volume import _VolumeTile
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import TextureArrayVolume
+from fastplotlibdawn.graphics.image_volume import _VolumeTile
 
 
 MAX_TEXTURE_SIZE_3D = 128
@@ -50,7 +50,7 @@ def check_texture_array(
     assert ta.buffer.size == buffer_size
     assert ta.buffer.shape == buffer_shape
 
-    assert all([isinstance(texture, pygfx.Texture) for texture in ta.buffer.ravel()])
+    assert all([isinstance(texture, pygfxdawn.Texture) for texture in ta.buffer.ravel()])
 
     assert ta.zdim_indices.size == zdim_indices_size
     assert ta.row_indices.size == row_indices_size

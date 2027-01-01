@@ -9,7 +9,7 @@ You can add floating and fixed-extent imgui windows that are overlaid on the Fig
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from imgui_bundle import imgui
 
 figure = fpl.Figure(size=(700, 560))

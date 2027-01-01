@@ -1,7 +1,7 @@
 Migrating from matplotlib
 =========================
 
-``fastplotlib`` and ``matplotlib`` are completely unrelated libraries with very different models. Fastplotlib uses the
+``fastplotlibdawn`` and ``matplotlib`` are completely unrelated libraries with very different models. Fastplotlib uses the
 GPU for realtime interactive visualization which requires a different implementation, object model, and user-API
 to optimally leverage the underlying rendering engine.
 
@@ -24,7 +24,7 @@ that property.
     are already in the scene, do not create new ones. Creating a graphic allocates GPU buffers, and clearing a subplot
     to plot into it again throws those buffers away and uploads all of the data from scratch.
 
-This page gives the ``fastplotlib`` equivalent of the ``matplotlib`` operations that come up most often. In the
+This page gives the ``fastplotlibdawn`` equivalent of the ``matplotlib`` operations that come up most often. In the
 examples below ``subplot`` is ``figure[0, 0]``.
 
 Figures and subplots
@@ -33,7 +33,7 @@ Figures and subplots
 A ``Figure`` is created with a ``shape``, and each ``Subplot`` in it is accessed by index::
 
     import numpy as np
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
 
     figure = fpl.Figure(shape=(2, 3), size=(900, 600))   # plt.subplots(2, 3)
     subplot = figure[0, 0]
@@ -56,9 +56,9 @@ How a ``Figure`` is displayed depends on where you are running it:
 
 * **jupyterlab**: ``figure.show()`` must be the last line of a notebook cell, or be wrapped in
   ``IPython.display.display()``.
-* **applications, scripts, and most other use-cases**: call ``fastplotlib.loop.run()`` after ``figure.show()`` to start
+* **applications, scripts, and most other use-cases**: call ``fastplotlibdawn.loop.run()`` after ``figure.show()`` to start
   the event loop. It blocks, so it is not used in jupyterlab or IPython.
-* **an interactive Qt window from jupyterlab or IPython**: run ``%gui qt`` before importing ``fastplotlib``.
+* **an interactive Qt window from jupyterlab or IPython**: run ``%gui qt`` before importing ``fastplotlibdawn``.
 
 ``maintain_aspect=False`` lets the x, y, and z scales change independently. Use it when the data in each dimension are
 of a different magnitude, such as a timeseries, and for most large heatmaps. ``True`` is usually what you want for
@@ -192,7 +192,7 @@ colors, put them in one collection and set a colormap across it::
 On a collection the colormap is spread across the graphics, so each line gets one color from it. Pass a list of
 colormap names, ``cmap=["jet"] * n_lines``, to give every line its own colormap along its datapoints instead.
 
-In ``matplotlib`` a line whose color varies along its length is a ``LineCollection`` of segments. In ``fastplotlib``
+In ``matplotlib`` a line whose color varies along its length is a ``LineCollection`` of segments. In ``fastplotlibdawn``
 you can just set a colormap on a line, or set per-datapoint colors like any other array. ``cmap_transform`` holds the
 per-datapoint values that the colors are looked up from::
 
@@ -230,7 +230,7 @@ with per-datapoint colors from the beginning.
 Many graphics at once
 ---------------------
 
-In ``matplotlib`` you would call ``ax.plot()`` in a loop to draw many lines. In ``fastplotlib`` you use a collection,
+In ``matplotlib`` you would call ``ax.plot()`` in a loop to draw many lines. In ``fastplotlibdawn`` you use a collection,
 such as a ``LineCollection``, ``LineStack``, ``ScatterCollection``, ``ImageCollection``, or ``ImageGrid``. These are
 created with ``add_line_collection``, ``add_line_stack``, ``add_scatter_collection``, ``add_scatter_stack``,
 ``add_image_collection``, and ``add_image_grid``.
@@ -317,7 +317,7 @@ with autoscale, center, a controller toggle, and a maintain-aspect toggle, along
 There is no Axes3D
 ------------------
 
-There is no difference between 2D and 3D plotting in ``fastplotlib``, and there is nothing that corresponds to
+There is no difference between 2D and 3D plotting in ``fastplotlibdawn``, and there is nothing that corresponds to
 ``Axes3D``. Everything is always in 3D. Every subplot is a 3D scene and every graphic takes ``[n_points, 3]`` data.
 
 The way a visualization looks depends entirely on the camera. A field of view of 0 is an orthographic projection, which
@@ -351,7 +351,7 @@ What ``sharex`` and ``sharey`` do in ``matplotlib`` is done here by sharing cont
     )
 
 The camera and the controller are mutable properties on a ``Subplot``, just like most other properties in
-``fastplotlib``. Set the controller of one subplot as the controller of another and the two of them share it, so they
+``fastplotlibdawn``. Set the controller of one subplot as the controller of another and the two of them share it, so they
 pan and zoom together::
 
     figure["temperature"].controller = figure["pressure"].controller
@@ -369,7 +369,7 @@ Colorbars
 A colorbar is an ``ImguiColorbar``, which you add to an edge of a subplot. It has draggable handles, a gamma slider,
 and a right-click colormap picker, and it stays in sync with the graphic it controls::
 
-    from fastplotlib.ui import ImguiColorbar
+    from fastplotlibdawn.ui import ImguiColorbar
 
     image = figure[0, 0].add_image(data, cmap="viridis")
     figure[0, 0].add_imgui_window(ImguiColorbar(graphics=image), location="right", size=80)
@@ -393,7 +393,7 @@ by the method they are passed to, so they tab-complete and a typo raises::
     fpl.ImageGraphic.config.init.cmap = "gray"
     fpl.Figure.config.init.size = (900, 700)
 
-A few preset styles are available in the ``fastplotlib.style`` namespace, and successive calls are merged::
+A few preset styles are available in the ``fastplotlibdawn.style`` namespace, and successive calls are merged::
 
     fpl.style.light()
     fpl.style.compact()
@@ -411,7 +411,7 @@ screen, to a png::
     array = figure.export_numpy(rgb=True)
 
 ``export()`` goes through ``imageio``, so it writes any raster format that ``imageio`` supports. Vector formats such as
-SVG are out of scope. ``fastplotlib`` is meant for live interactive visualization, not for creating publication figures
+SVG are out of scope. ``fastplotlibdawn`` is meant for live interactive visualization, not for creating publication figures
 or videos.
 
 Things with no direct equivalent

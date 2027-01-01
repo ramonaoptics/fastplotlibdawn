@@ -22,8 +22,8 @@ We use the ImageWidget here because the histogram LUT tool makes it easy to see 
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 import imageio.v3 as iio
 
 data = iio.imread("imageio:camera.png")
@@ -34,7 +34,7 @@ image = figure[0, 0].add_image(data)
 
 
 @figure.renderer.add_event_handler("key_down")
-def handle_event(ev: pygfx.KeyboardEvent):
+def handle_event(ev: pygfxdawn.KeyboardEvent):
     match ev.key:
         # change the cmap
         case "v":

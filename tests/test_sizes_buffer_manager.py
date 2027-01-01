@@ -2,7 +2,7 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-from fastplotlib.graphics.features import VertexPointSizes
+from fastplotlibdawn.graphics.features import VertexPointSizes
 from .utils import generate_slice_indices
 
 

@@ -11,7 +11,7 @@ This example with 1 million points runs at 125 fps on an AMD RX 570.
 # sphinx_gallery_pygfx_docs = 'animate 15s'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # number of points
 n = 100_000

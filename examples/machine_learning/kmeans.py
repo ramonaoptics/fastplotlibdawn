@@ -11,7 +11,7 @@ Use the mouse pointer to select points.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.cluster import KMeans

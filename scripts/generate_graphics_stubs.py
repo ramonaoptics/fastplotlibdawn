@@ -5,13 +5,13 @@ import textwrap
 
 import black
 
-import fastplotlib.graphics._collections as _collections_module
-from fastplotlib.graphics._collection_base import _AccessorProperty
-from fastplotlib.layouts._graphic_methods_mixin import GraphicMethod, GraphicMethodsMixin
+import fastplotlibdawn.graphics._collections as _collections_module
+from fastplotlibdawn.graphics._collection_base import _AccessorProperty
+from fastplotlibdawn.layouts._graphic_methods_mixin import GraphicMethod, GraphicMethodsMixin
 
 root = pathlib.Path(__file__).parent.parent.resolve()
-mixin_filename = root.joinpath("fastplotlib", "layouts", "_graphic_methods_mixin.pyi")
-collections_filename = root.joinpath("fastplotlib", "graphics", "_collections.pyi")
+mixin_filename = root.joinpath("fastplotlibdawn", "layouts", "_graphic_methods_mixin.pyi")
+collections_filename = root.joinpath("fastplotlibdawn", "graphics", "_collections.pyi")
 
 HEADER = (
     "# This is an auto-generated file and should not be modified directly\n"
@@ -141,7 +141,7 @@ def generate_mixin_stub():
     f.write(HEADER)
 
     # star-import each module that defines a graphic, so every reference used in the graphics'
-    # __init__ annotations (aliases, np, pygfx, typing, enums) is in scope
+    # __init__ annotations (aliases, np, pygfxdawn, typing, enums) is in scope
     referenced = set(graphic_methods.values())
     referenced |= {cls._child_type for cls in referenced if getattr(cls, "_child_type", None)}
     for module in sorted({cls.__module__ for cls in referenced}):
@@ -162,10 +162,10 @@ def generate_collections_stub():
     f.write(HEADER)
 
     # the child graphic modules bring the annotation aliases (ColorLike, np, Literal, ...) into scope
-    f.write("from fastplotlib.graphics.line import *\n")
-    f.write("from fastplotlib.graphics.scatter import *\n")
-    f.write("from fastplotlib.graphics.image import *\n")
-    f.write("from fastplotlib.graphics._collection_base import GraphicCollection\n")
+    f.write("from fastplotlibdawn.graphics.line import *\n")
+    f.write("from fastplotlibdawn.graphics.scatter import *\n")
+    f.write("from fastplotlibdawn.graphics.image import *\n")
+    f.write("from fastplotlibdawn.graphics._collection_base import GraphicCollection\n")
     # only the accessor classes the collections actually expose
     accessor_classes = sorted(
         {
@@ -175,9 +175,9 @@ def generate_collections_stub():
             for _, accessor_cls, _ in cls._accessor_specs.values()
         }
     )
-    f.write(f"from fastplotlib.graphics._jagged_array import {', '.join(accessor_classes)}\n")
+    f.write(f"from fastplotlibdawn.graphics._jagged_array import {', '.join(accessor_classes)}\n")
     f.write(
-        "from fastplotlib.graphics.selectors import "
+        "from fastplotlibdawn.graphics.selectors import "
         "LinearSelector, LinearRegionSelector, RectangleSelector, PolygonSelector\n"
     )
 

@@ -11,8 +11,8 @@ and zoom in independent on each subplot.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 xs = np.linspace(0, 2 * np.pi, 100)
 ys = np.sin(xs)
@@ -20,12 +20,12 @@ ys = np.sin(xs)
 ys_big = np.random.rand(100) * 10
 
 # create cameras, fov=0 means Orthographic projection
-camera1 = pygfx.PerspectiveCamera(fov=0)
-camera2 = pygfx.PerspectiveCamera(fov=0)
+camera1 = pygfxdawn.PerspectiveCamera(fov=0)
+camera2 = pygfxdawn.PerspectiveCamera(fov=0)
 
 # create controllers, first add the "main" camera for the subplot
-controller1 = pygfx.PanZoomController(camera1)
-controller2 = pygfx.PanZoomController(camera2)
+controller1 = pygfxdawn.PanZoomController(camera1)
+controller2 = pygfxdawn.PanZoomController(camera2)
 
 # add the other camera to each controller, but only include the 'x' state, i.e. 'y' for height is not included
 # this must be done only after adding the "main" cameras to the controller as done above

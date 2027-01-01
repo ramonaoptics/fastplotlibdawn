@@ -9,7 +9,7 @@ Example showing how to use a `LinearRegionSelector` with a `LineCollection`
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # data to plot

@@ -12,7 +12,7 @@ each individual scatter point.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # figure with 2 rows and 3 columns
 shape = (2, 1)
