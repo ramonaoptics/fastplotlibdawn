@@ -1,5 +1,5 @@
 Welcome to fastplotlibdawn's documentation!
-=======================================
+===========================================
 
 .. toctree::
    :caption: Getting started

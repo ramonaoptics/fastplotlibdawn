@@ -51,7 +51,7 @@ for source_dir in doc_sources:
 with open(API_DIR.joinpath("fastplotlibdawn.rst"), "w") as f:
     f.write(
         "fastplotlibdawn\n"
-        "***********\n\n"
+        "***************\n\n"
         ".. currentmodule:: fastplotlibdawn\n\n"
 
         ".. autofunction:: fastplotlibdawn.pause_events\n\n"
@@ -63,7 +63,7 @@ with open(API_DIR.joinpath("fastplotlibdawn.rst"), "w") as f:
         ".. autofunction:: fastplotlibdawn.print_wgpu_report\n\n"
         
         "fastplotlibdawn.loop\n"
-        "------------------\n"
+        "--------------------\n"
         "See the rendercanvasdawn docs: https://rendercanvas.readthedocs.io/stable/api.html#rendercanvas.BaseLoop "
     )
 

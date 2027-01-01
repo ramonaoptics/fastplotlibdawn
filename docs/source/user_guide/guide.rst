@@ -42,7 +42,7 @@ Fastplotlib is also available on conda-forge. For imgui support you will need to
 
 
 What is ``fastplotlibdawn``?
-------------------------
+----------------------------
 
 ``fastplotlibdawn`` is a cutting-edge plotting library built using the `pygfxdawn <https://github.com/pygfx/pygfx>`_ rendering engine.
 The lower-level details of the rendering process (i.e. defining a scene, camera, renderer, etc.) are abstracted away, allowing users to focus on their data.
@@ -51,7 +51,7 @@ make it easy and intuitive to produce interactive visualizations that are as per
 
 
 ``fastplotlibdawn`` basics
-----------------------
+--------------------------
 
 Before giving a detailed overview of the library, here is a minimal example::
 
@@ -454,19 +454,19 @@ Graphic property events
 
 All ``Graphic`` events are instances of ``fastplotlibdawn.GraphicFeatureEvent`` and have the following attributes:
 
-    +------------+-------------+-----------------------------------------------+
-    | attribute  | type        | description                                   |
-    +============+=============+===============================================+
-    | type       | str         | name of the event type                        |
-    +------------+-------------+-----------------------------------------------+
-    | graphic    | Graphic     | graphic instance that the event is from       |
-    +------------+-------------+-----------------------------------------------+
-    | info       | dict        | event info dictionary                         |
-    +------------+-------------+-----------------------------------------------+
+    +------------+-------------+---------------------------------------------------+
+    | attribute  | type        | description                                       |
+    +============+=============+===================================================+
+    | type       | str         | name of the event type                            |
+    +------------+-------------+---------------------------------------------------+
+    | graphic    | Graphic     | graphic instance that the event is from           |
+    +------------+-------------+---------------------------------------------------+
+    | info       | dict        | event info dictionary                             |
+    +------------+-------------+---------------------------------------------------+
     | target     | WorldObject | pygfxdawn rendering engine object for the graphic |
-    +------------+-------------+-----------------------------------------------+
-    | time_stamp | float       | time when the event occurred, in ms           |
-    +------------+-------------+-----------------------------------------------+
+    +------------+-------------+---------------------------------------------------+
+    | time_stamp | float       | time when the event occurred, in ms               |
+    +------------+-------------+---------------------------------------------------+
 
 Selectors have one event called ``selection`` which has extra attributes in addition to those listed in the table above.
 The selection event section covers these.
@@ -909,11 +909,11 @@ Configurable components:
 +----------------------------------------------------+--------------------------+
 | component                                          | configurable methods     |
 +====================================================+==========================+
-| ``fastplotlibdawn.Figure``                             | ``init``, ``show``       |
+| ``fastplotlibdawn.Figure``                         | ``init``, ``show``       |
 +----------------------------------------------------+--------------------------+
-| ``fastplotlibdawn.layouts.Subplot``                    | ``init``, ``auto_scale`` |
+| ``fastplotlibdawn.layouts.Subplot``                | ``init``, ``auto_scale`` |
 +----------------------------------------------------+--------------------------+
-| ``fastplotlibdawn.Axes``                               | ``init``                 |
+| ``fastplotlibdawn.Axes``                           | ``init``                 |
 +----------------------------------------------------+--------------------------+
 | every ``Graphic``, ex. ``fastplotlibdawn.LineGraphic`` | ``init``                 |
 +----------------------------------------------------+--------------------------+
