@@ -2,14 +2,14 @@ FAQ
 ===
 
 What is ``fastplotlibdawn``?
-------------------------
+----------------------------
 
     `fastplotlibdawn` is a scientific plotting library built on top of the `pygfxdawn <https://github.com/pygfx/pygfx>`_ rendering engine
     that leverages new graphics APIs and modern GPU hardware to create fast and interactive visualizations.
 
 
 What can I do with ``fastplotlibdawn``?
------------------------------------
+---------------------------------------
 
     `fastplotlibdawn` allows for:
         - GPU accelerated visualization
@@ -29,7 +29,7 @@ Do I need a GPU?
     Limited software rendering using just the CPU is supported on linux using lavapipe, but this is mostly only useful for testing purposes.
 
 How does ``fastplotlibdawn`` relate to ``matplotlib``?
---------------------------------------------------
+------------------------------------------------------
 
     `fastplotlibdawn` is **not** related to `matplotlib` in any way.
 
@@ -42,7 +42,7 @@ How does ``fastplotlibdawn`` relate to ``matplotlib``?
     and provide fine-grained control over your visualizations. See the "How can I learn to use `fastplotlibdawn`?" section below.
 
 How can I learn to use ``fastplotlibdawn``?
----------------------------------------
+-------------------------------------------
 
     We want `fastplotlibdawn` to be easy to learn and use. To get started with the library we recommend taking a look at our `guide <https://www.fastplotlib.org/ver/dev/user_guide/guide.html>`_ and
     `examples gallery <https://www.fastplotlib.org/ver/dev/_gallery/index.html>`_.
@@ -51,7 +51,7 @@ How can I learn to use ``fastplotlibdawn``?
     with your data in `fastplotlibdawn`. If you have any questions, please do not hesitate to post an issue or discussion forum post.
 
 Should I use ``fastplotlibdawn`` for making publication figures?
-------------------------------------------------------------
+----------------------------------------------------------------
 
     While `fastplotlibdawn` figures can be exported to PNG using ``figure.export()``, `fastplotlibdawn` is not intended for creating *static*
     publication figures. There are many other libraries that are well-suited for this task.
@@ -59,7 +59,7 @@ Should I use ``fastplotlibdawn`` for making publication figures?
     The rendering engine pygfxdawn has a starting point for an svg renderer, you may try and expand upon it: https://github.com/pygfx/pygfx/tree/main/pygfx/renderers/svg
 
 How does ``fastplotlibdawn`` handle data loading?
----------------------------------------------
+-------------------------------------------------
 
     `fastplotlibdawn` is a plotting library and not a data handling or data loading library. These tasks are outside of the scope of
     the library.
@@ -68,7 +68,7 @@ How does ``fastplotlibdawn`` handle data loading?
     please do not hesitate to post an issue! See this `issue <https://github.com/fastplotlib/fastplotlib/issues/483>`_ for more details.
 
 What is the scope of ``fastplotlibdawn``?
--------------------------------------
+-----------------------------------------
 
     While the capabilities are very far-reaching, we would like to emphasize that `fastplotlibdawn` is a general-purpose plotting library focused on scientific visualization.
     More specifically, we aim to develop the tools necessary for users to build fast and interactive visualizations for a variety of scientific domains including but not limited to
@@ -89,7 +89,7 @@ What types of PRs are we willing to accept?
     codebase. If you find a piece of the codebase that is confusing or does not have proper documentation, please also feel free to post an issue on the repo!
 
 What frameworks does ``fastplotlibdawn`` support?
----------------------------------------------
+-------------------------------------------------
 
     The short answer is that `fastplotlibdawn` can run on anything that `pygfxdawn` runs on. This includes,
         - `jupyter lab` using `jupyter_rfb`
@@ -105,7 +105,7 @@ What frameworks does ``fastplotlibdawn`` support?
 
 
 How can I use ``fastplotlibdawn`` interactively?
---------------------------------------------
+------------------------------------------------
 
     There are multiple ways to use fastplotlibdawn interactively.
 
