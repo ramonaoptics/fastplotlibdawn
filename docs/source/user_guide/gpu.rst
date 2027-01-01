@@ -7,7 +7,7 @@ FAQ
 1. Do I need a GPU?
 
 Technically no, you can perform limited software rendering on linux using lavapipe (see drivers link below). However
-``fastplotlib`` is intentionally built for realtime rendering using the latest GPU technologies, so we strongly
+``fastplotlibdawn`` is intentionally built for realtime rendering using the latest GPU technologies, so we strongly
 recommend that you use a GPU. Note that modern integrated graphics is often sufficient for many use-cases.
 
 2. My kernel keeps crashing.
@@ -67,7 +67,7 @@ View available adapters
 
 You can get a summary of all adapters that are available to ``WGPU`` like this::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
 
     adapters = fpl.enumerate_adapters()
 
@@ -81,7 +81,7 @@ For example, on a Thinkpad AMD laptop with a dedicated nvidia GPU this returns::
     llvmpipe (LLVM 15.0.6, 256 bits) (CPU) on Vulkan
     AMD Radeon Graphics (rembrandt, LLVM 15.0.6, DRM 3.52, 6.4.0-0.deb12.2-amd64) (Unknown) on OpenGL
 
-In jupyter all the available adapters are also listed when ``fastplotlib`` is imported.
+In jupyter all the available adapters are also listed when ``fastplotlibdawn`` is imported.
 
 You can get more detailed info on each adapter like this::
 
@@ -134,9 +134,9 @@ Example output::
            cffi:  1.15.1
     jupyter_rfb:  0.4.2
           numpy:  1.26.4
-          pygfx:  0.2.0
+          pygfxdawn:  0.2.0
        pylinalg:  0.4.1
-    fastplotlib:  0.1.0.a16
+    fastplotlibdawn:  0.1.0.a16
 
     ██ wgpu_native_info:
 
@@ -323,7 +323,7 @@ Example to allocate and check GPU mem usage::
 
     import subprocess
 
-    import wgpu
+    import wgpudawn as wgpu
     import torch
 
     def allocate_gpu_mem_with_wgpu(idx):

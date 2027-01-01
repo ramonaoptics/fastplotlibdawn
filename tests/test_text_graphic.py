@@ -1,7 +1,7 @@
 from numpy import testing as npt
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import (
     GraphicFeatureEvent,
     TextData,
     FontSize,
@@ -10,7 +10,7 @@ from fastplotlib.graphics.features import (
     TextOutlineThickness,
 )
 
-import pygfx
+import pygfxdawn
 
 
 def test_create_graphic():
@@ -27,13 +27,13 @@ def test_create_graphic():
     assert isinstance(text._font_size, FontSize)
     assert text.world_object.font_size == 14
 
-    assert text.face_color == pygfx.Color("w")
+    assert text.face_color == pygfxdawn.Color("w")
     assert isinstance(text._face_color, TextFaceColor)
-    assert text.world_object.material.color == pygfx.Color("w")
+    assert text.world_object.material.color == pygfxdawn.Color("w")
 
-    assert text.outline_color == pygfx.Color("w")
+    assert text.outline_color == pygfxdawn.Color("w")
     assert isinstance(text._outline_color, TextOutlineColor)
-    assert text.world_object.material.outline_color == pygfx.Color("w")
+    assert text.world_object.material.outline_color == pygfxdawn.Color("w")
 
     assert text.outline_thickness == 0
     assert isinstance(text._outline_thickness, TextOutlineThickness)
@@ -77,7 +77,7 @@ def test_text_changes_events():
 
     text.text = "bah"
     assert text.text == "bah"
-    # TODO: seems like there isn't a way in pygfx to get the current text as a str?
+    # TODO: seems like there isn't a way in pygfxdawn to get the current text as a str?
     check_event(graphic=text, feature="text", value="bah")
 
     text.font_size = 10.0
@@ -86,14 +86,14 @@ def test_text_changes_events():
     check_event(text, "font_size", 10)
 
     text.face_color = "r"
-    assert text.face_color == pygfx.Color("r")
-    assert text.world_object.material.color == pygfx.Color("r")
-    check_event(text, "face_color", pygfx.Color("r"))
+    assert text.face_color == pygfxdawn.Color("r")
+    assert text.world_object.material.color == pygfxdawn.Color("r")
+    check_event(text, "face_color", pygfxdawn.Color("r"))
 
     text.outline_color = "b"
-    assert text.outline_color == pygfx.Color("b")
-    assert text.world_object.material.outline_color == pygfx.Color("b")
-    check_event(text, "outline_color", pygfx.Color("b"))
+    assert text.outline_color == pygfxdawn.Color("b")
+    assert text.world_object.material.outline_color == pygfxdawn.Color("b")
+    check_event(text, "outline_color", pygfxdawn.Color("b"))
 
     text.outline_thickness = 0.3
     npt.assert_almost_equal(text.outline_thickness, 0.3)

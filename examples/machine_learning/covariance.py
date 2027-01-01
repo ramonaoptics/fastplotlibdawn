@@ -9,7 +9,7 @@ Example showing how you can explore a covariance matrix with a selector tool.
 # sphinx_gallery_pygfx_docs = 'animate 10s'
 
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from sklearn import datasets
 from sklearn.preprocessing import StandardScaler
 

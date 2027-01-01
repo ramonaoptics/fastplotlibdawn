@@ -8,7 +8,7 @@ Use ipywidgets to modify some features of an ImageGraphic. Run in jupyterlab.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'code'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from scipy.ndimage import gaussian_filter
 import imageio.v3 as iio
 from ipywidgets import FloatRangeSlider, FloatSlider, Select, VBox

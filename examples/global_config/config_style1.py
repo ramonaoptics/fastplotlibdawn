@@ -10,7 +10,7 @@ Once called, it effects all subsequent Figures/graphic objects that the style se
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # white background, black axes, dark graphic colors
 fpl.style.light()

@@ -8,7 +8,7 @@ Test figure to test that viewport rects are positioned correctly
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'hidden'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 

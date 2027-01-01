@@ -9,7 +9,7 @@ Example showing animation with 3D lines.
 # sphinx_gallery_pygfx_docs = 'animate 8s'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # create data in the shape of a spiral
 phi = np.linspace(0, 30, 200)

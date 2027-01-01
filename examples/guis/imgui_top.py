@@ -9,10 +9,10 @@ Basic examples demonstrating how to use create a header gui
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # subclass from ImguiWindow to make a custom ImGUI Window to place inside the figure!
-from fastplotlib.ui import ImguiWindow
+from fastplotlibdawn.ui import ImguiWindow
 from imgui_bundle import imgui
 
 # make some initial data

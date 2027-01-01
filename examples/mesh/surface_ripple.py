@@ -9,7 +9,7 @@ Example of a surface ripple animation by setting the z-height data on every rend
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate 6s'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 

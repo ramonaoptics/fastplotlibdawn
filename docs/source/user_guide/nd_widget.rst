@@ -104,7 +104,7 @@ of the index: an object whose ``__getitem__`` computes the requested slice is us
 imaging movie that is computed from a matrix factorization one frame at a time. For any other data source, subclass
 the slicer for that representation, ``NDImageSlicer`` for images or ``NDPositionsSlicer`` for positional data, and
 implement ``get``, which is given the current slider positions and returns the slice to draw.
-``fastplotlib.nds_extras.pandas.PandasSlicer`` reads the coordinates from the columns of a ``pandas.DataFrame``, so
+``fastplotlibdawn.nds_extras.pandas.PandasSlicer`` reads the coordinates from the columns of a ``pandas.DataFrame``, so
 pose tracking output can be used directly.
 
 Different sampling rates, any dim order
@@ -231,12 +231,12 @@ canvas, so they are the same in every environment. We are currently working on f
 Built on WGPU, with few dependencies
 ------------------------------------
 
-``fastplotlib`` is built on the `pygfx <https://github.com/pygfx/pygfx>`_ rendering engine, which is powered by
+``fastplotlibdawn`` is built on the `pygfxdawn <https://github.com/pygfx/pygfx>`_ rendering engine, which is powered by
 `WGPU <https://github.com/gfx-rs/wgpu-native>`_, the cross-platform modern GPU API. WGPU runs on Windows, Linux and
 Mac via DX12, Vulkan, or Metal, and is the de facto successor to older OpenGL. Everything the ``NDWidget`` draws is
 rendered through WGPU, including its sliders and menus.
 
-``fastplotlib`` depends on ``numpy``, ``pygfx``, ``wgpu`` and ``cmap``, and the ``NDWidget`` also requires
+``fastplotlibdawn`` depends on ``numpy``, ``pygfxdawn``, ``wgpu`` and ``cmap``, and the ``NDWidget`` also requires
 ``imgui-bundle``. See the :doc:`user guide </user_guide/guide>` for installation instructions.
 
 Example: a multi-modal viewer
@@ -349,7 +349,7 @@ actively in progress, feel free to reach out to us for help! Install it once fro
     /plugin marketplace add fastplotlib/claude-skills
     /plugin install fastplotlib@fastplotlib-skills
 
-Claude then loads it whenever you ask for a ``fastplotlib`` visualization. Verifying the scientific integrity of what
+Claude then loads it whenever you ask for a ``fastplotlibdawn`` visualization. Verifying the scientific integrity of what
 you build with it is your responsibility: check the shapes, units, sampling rates and timebases of your data
 yourself.
 

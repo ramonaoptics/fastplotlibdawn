@@ -8,7 +8,7 @@ Identical to linear region selector but with offsets for testing purposes
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'hidden'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # names for out subplots

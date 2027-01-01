@@ -19,7 +19,7 @@ selector marks the current time.
 # sphinx_gallery_pygfx_docs = 'animate 6s 20fps'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 n_rasters = 10
 n_spikes = 2_000  # spikes per raster

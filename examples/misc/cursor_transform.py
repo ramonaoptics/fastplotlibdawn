@@ -9,7 +9,7 @@ Create a cursor and add them to subplots with a transform function. A common use
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 
@@ -44,7 +44,7 @@ figure.show()
 # you can programmatically set cursor position
 cursor.position = (400, 120)
 
-# you can hide the canvas cursor, this is different and has nothing to do with the fastplotlib Cursor!
+# you can hide the canvas cursor, this is different and has nothing to do with the fastplotlibdawn Cursor!
 figure.canvas.set_cursor("none")
 
 # NOTE: fpl.loop.run() should not be used for interactive sessions

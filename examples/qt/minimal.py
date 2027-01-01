@@ -12,17 +12,17 @@ Minimal PyQt example that displays an image.
 
 # import Qt or PySide
 from PyQt6 import QtWidgets
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 img = iio.imread("imageio:astronaut.png")
 
-# fastplotlib and wgpu will auto-detect if Qt is imported and then use the Qt canvas and Qt output context
+# fastplotlibdawn and wgpu will auto-detect if Qt is imported and then use the Qt canvas and Qt output context
 figure = fpl.Figure()
 
 figure[0, 0].add_image(img)
 
-# must call fig.show() to start rendering loop and show the QWidget containing the fastplotlib figure
+# must call fig.show() to start rendering loop and show the QWidget containing the fastplotlibdawn figure
 qwidget = figure.show()
 
 # set QWidget initial size from image width and height

@@ -9,7 +9,7 @@ Example showing how to use a `RectangleSelector` with images
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import imageio.v3 as iio
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # create a figure
 figure = fpl.Figure(

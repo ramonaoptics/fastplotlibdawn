@@ -9,7 +9,7 @@ Surface graphic showing elevation map of the earth
 # sphinx_gallery_pygfx_docs = 'code'
 
 import imageio.v3 as iio
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # grayscale image of the earth where the pixel value indicates elevation

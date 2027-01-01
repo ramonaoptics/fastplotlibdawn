@@ -11,8 +11,8 @@ Shows how to use the "pointer_move" event to get the nearest circle and highligh
 
 from itertools import product
 import numpy as np
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 
 def make_circle(center, radius: float, n_points: int) -> np.ndarray:
@@ -36,7 +36,7 @@ line_collection = figure[0, 0].add_line_collection(circles, colors="w", thicknes
 
 
 @figure.renderer.add_event_handler("pointer_move")
-def highlight_nearest(ev: pygfx.PointerEvent):
+def highlight_nearest(ev: pygfxdawn.PointerEvent):
     line_collection.colors = "w"
 
     pos = figure[0, 0].map_screen_to_world(ev)

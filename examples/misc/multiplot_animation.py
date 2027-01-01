@@ -8,7 +8,7 @@ Multiple subplots with an image that updates with new data on every render.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 
 # Figure of shape 2 x 3 with all controllers synced

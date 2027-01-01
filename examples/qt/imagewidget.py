@@ -10,13 +10,13 @@ This example opens multiple windows to show multiple ImageWidgets.
 
 import numpy as np
 from PyQt6 import QtWidgets
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 
 images = np.random.rand(100, 512, 512)
 
-# fastplotlib and wgpu will auto-detect if Qt is imported and then use the Qt canvas
+# fastplotlibdawn and wgpu will auto-detect if Qt is imported and then use the Qt canvas
 iw = fpl.ImageWidget(images)
 widget = iw.show()
 widget.resize(800, 800)

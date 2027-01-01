@@ -9,7 +9,7 @@ Configuration values are used for any argument that is not explicitly passed.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # a tall figure to fit a stack of lines
 fpl.Figure.config.init.size = (700, 1000)

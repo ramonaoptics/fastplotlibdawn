@@ -8,7 +8,7 @@ Example showing the simple plot creation with 512 x 512 2D RGB image.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 im = iio.imread("imageio:astronaut.png")

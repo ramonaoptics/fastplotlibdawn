@@ -10,8 +10,8 @@ you need full control of the imgui window.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import imageio.v3 as iio
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiWindow
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiWindow
 from imgui_bundle import imgui
 
 # the imageio standard images
@@ -118,7 +118,7 @@ class MenuBar(ImguiWindow):
 
         # p_open draws a close button in the title bar, imgui closes the modal when it is clicked
         if imgui.begin_popup_modal("Version", True, imgui.WindowFlags_.always_auto_resize)[0]:
-            imgui.text(f"fastplotlib version: {fpl.__version__}")
+            imgui.text(f"fastplotlibdawn version: {fpl.__version__}")
             imgui.end_popup()
 
         imgui.end()

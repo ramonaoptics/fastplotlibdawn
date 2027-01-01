@@ -10,7 +10,7 @@ Example showing simple plot creation and subsequent cmap change with a standard 
 
 import imageio.v3 as iio
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import cmap as cmap_lib
 
 im = iio.imread("imageio:camera.png")

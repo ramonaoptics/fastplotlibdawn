@@ -17,7 +17,7 @@ example while monitoring VRAM usage with `nvidia-smi`
 
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # create some data to start with
 xs = np.linspace(0, 10 * np.pi, 100)

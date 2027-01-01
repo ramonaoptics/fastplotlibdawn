@@ -14,7 +14,7 @@ and the corresponding line is made visible. Shift + click to multi-select signal
 from functools import partial
 import numpy as np
 from scipy.ndimage import binary_erosion
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import cmap as cmap_lib
 
 n_t = 500

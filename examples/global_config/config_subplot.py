@@ -8,8 +8,8 @@ Configuration values are used for any argument that is not explicitly passed.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
-from fastplotlib.layouts import Subplot
+import fastplotlibdawn as fpl
+from fastplotlibdawn.layouts import Subplot
 import imageio.v3 as iio
 
 # used to create every subplot

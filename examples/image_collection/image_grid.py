@@ -9,7 +9,7 @@ Arrange a collection of images in a grid using ``shape`` and ``separation``.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 rng = np.random.default_rng(0)
 

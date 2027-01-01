@@ -1,6 +1,6 @@
 import numpy as np
 
-import pygfx
+import pygfxdawn
 
 
 def generate_slice_indices(kind: int):
@@ -145,7 +145,7 @@ def generate_color_inputs(
             "purple",
             "orange",
         ]
-        array = np.vstack([np.asarray(pygfx.Color(c)) for c in s])
+        array = np.vstack([np.asarray(pygfxdawn.Color(c)) for c in s])
         return [s, array]
 
     if name == "multi2":
@@ -162,10 +162,10 @@ def generate_color_inputs(
             "yellow",
             "pink",
         ]
-        array = np.vstack([np.asarray(pygfx.Color(c)) for c in s])
+        array = np.vstack([np.asarray(pygfxdawn.Color(c)) for c in s])
         return [s, array]
 
-    color = pygfx.Color(name)
+    color = pygfxdawn.Color(name)
 
     s = name
     a = np.array(color)

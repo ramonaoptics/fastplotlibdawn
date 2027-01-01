@@ -10,7 +10,7 @@ import numpy as np
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'hidden'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 figure = fpl.Figure(size=(700, 560))
 

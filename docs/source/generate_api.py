@@ -5,15 +5,15 @@ import os
 from pathlib import Path
 from typing import *
 
-import fastplotlib
-from fastplotlib.layouts import Subplot
-from fastplotlib import graphics
-from fastplotlib.graphics import features, selectors
-from fastplotlib import axes
-from fastplotlib import tools
-from fastplotlib import widgets
-from fastplotlib import utils
-from fastplotlib import ui
+import fastplotlibdawn
+from fastplotlibdawn.layouts import Subplot
+from fastplotlibdawn import graphics
+from fastplotlibdawn.graphics import features, selectors
+from fastplotlibdawn import axes
+from fastplotlibdawn import tools
+from fastplotlibdawn import widgets
+from fastplotlibdawn import utils
+from fastplotlibdawn import ui
 
 
 current_dir = Path(__file__).parent.resolve()
@@ -48,23 +48,23 @@ for source_dir in doc_sources:
 
 
 # this way we can just add the entire api dir to gitignore and generate before pushing
-with open(API_DIR.joinpath("fastplotlib.rst"), "w") as f:
+with open(API_DIR.joinpath("fastplotlibdawn.rst"), "w") as f:
     f.write(
-        "fastplotlib\n"
+        "fastplotlibdawn\n"
         "***********\n\n"
-        ".. currentmodule:: fastplotlib\n\n"
+        ".. currentmodule:: fastplotlibdawn\n\n"
 
-        ".. autofunction:: fastplotlib.pause_events\n\n"
+        ".. autofunction:: fastplotlibdawn.pause_events\n\n"
         
-        ".. autofunction:: fastplotlib.enumerate_adapters\n\n"
+        ".. autofunction:: fastplotlibdawn.enumerate_adapters\n\n"
         
-        ".. autofunction:: fastplotlib.select_adapter\n\n"
+        ".. autofunction:: fastplotlibdawn.select_adapter\n\n"
         
-        ".. autofunction:: fastplotlib.print_wgpu_report\n\n"
+        ".. autofunction:: fastplotlibdawn.print_wgpu_report\n\n"
         
-        "fastplotlib.loop\n"
+        "fastplotlibdawn.loop\n"
         "------------------\n"
-        "See the rendercanvas docs: https://rendercanvas.readthedocs.io/stable/api.html#rendercanvas.BaseLoop "
+        "See the rendercanvasdawn docs: https://rendercanvas.readthedocs.io/stable/api.html#rendercanvas.BaseLoop "
     )
 
 
@@ -238,22 +238,22 @@ def dict_to_rst_table(data):
 def main():
     generate_page(
         page_name="Figure",
-        classes=[fastplotlib.layouts._figure.Figure],
-        modules=["fastplotlib.layouts"],
+        classes=[fastplotlibdawn.layouts._figure.Figure],
+        modules=["fastplotlibdawn.layouts"],
         source_path=LAYOUTS_DIR.joinpath("figure.rst"),
     )
 
     generate_page(
         page_name="ImguiFigure",
-        classes=[fastplotlib.layouts.ImguiFigure],
-        modules=["fastplotlib.layouts"],
+        classes=[fastplotlibdawn.layouts.ImguiFigure],
+        modules=["fastplotlibdawn.layouts"],
         source_path=LAYOUTS_DIR.joinpath("imgui_figure.rst"),
     )
 
     generate_page(
         page_name="Subplot",
         classes=[Subplot],
-        modules=["fastplotlib.layouts._subplot"],
+        modules=["fastplotlibdawn.layouts._subplot"],
         source_path=LAYOUTS_DIR.joinpath("subplot.rst"),
     )
 
@@ -295,7 +295,7 @@ def main():
         generate_page(
             page_name=graphic_cls.__name__,
             classes=[graphic_cls],
-            modules=["fastplotlib"],
+            modules=["fastplotlibdawn"],
             source_path=GRAPHICS_DIR.joinpath(f"{graphic_cls.__name__}.rst"),
         )
     ##############################################################################
@@ -325,7 +325,7 @@ def main():
         generate_page(
             page_name=feature_cls.__name__,
             classes=[feature_cls],
-            modules=["fastplotlib.graphics.features"],
+            modules=["fastplotlibdawn.graphics.features"],
             source_path=GRAPHIC_FEATURES_DIR.joinpath(f"{feature_cls.__name__}.rst"),
         )
     ##############################################################################
@@ -350,7 +350,7 @@ def main():
         generate_page(
             page_name=selector_cls.__name__,
             classes=[selector_cls],
-            modules=["fastplotlib"],
+            modules=["fastplotlibdawn"],
             source_path=SELECTORS_DIR.joinpath(f"{selector_cls.__name__}.rst"),
         )
 
@@ -376,7 +376,7 @@ def main():
         generate_page(
             page_name=tool_cls.__name__,
             classes=[tool_cls],
-            modules=["fastplotlib"],
+            modules=["fastplotlibdawn"],
             source_path=TOOLS_DIR.joinpath(f"{tool_cls.__name__}.rst"),
         )
 
@@ -402,7 +402,7 @@ def main():
         generate_page(
             page_name=axes_cls.__name__,
             classes=[axes_cls],
-            modules=["fastplotlib.axes"],
+            modules=["fastplotlibdawn.axes"],
             source_path=AXES_DIR.joinpath(f"{axes_cls.__name__}.rst"),
         )
 
@@ -428,13 +428,13 @@ def main():
         generate_page(
             page_name=widget_cls.__name__,
             classes=[widget_cls],
-            modules=["fastplotlib"],
+            modules=["fastplotlibdawn"],
             source_path=WIDGETS_DIR.joinpath(f"{widget_cls.__name__}.rst"),
         )
     ##############################################################################
     # ** nds_extras modules ** #
     # one page per extras module, generating them requires their optional dependencies
-    extras_names = dir(fastplotlib.nds_extras)
+    extras_names = dir(fastplotlibdawn.nds_extras)
 
     extras_names_str = "\n    ".join([""] + extras_names)
 
@@ -454,7 +454,7 @@ def main():
         )
 
     for extra in extras_names:
-        module = getattr(fastplotlib.nds_extras, extra)
+        module = getattr(fastplotlibdawn.nds_extras, extra)
 
         # the classes the extras module defines, not the ones it imports
         extras_classes = [
@@ -504,13 +504,13 @@ def main():
         generate_page(
             page_name=ui_cls.__name__,
             classes=[ui_cls],
-            modules=["fastplotlib.ui"],
+            modules=["fastplotlibdawn.ui"],
             source_path=UI_DIR.joinpath(f"{ui_cls.__name__}.rst"),
         )
 
     ##############################################################################
 
-    utils_str = generate_functions_module(utils.functions, "fastplotlib.utils")
+    utils_str = generate_functions_module(utils.functions, "fastplotlibdawn.utils")
 
     with open(API_DIR.joinpath("utils.rst"), "w") as f:
         f.write(utils_str)
@@ -539,7 +539,7 @@ def main():
             "    ui/index\n"
             "    widgets/index\n"
             "    nds_extras/index\n"
-            "    fastplotlib\n"
+            "    fastplotlibdawn\n"
             "    utils\n"
         )
 
@@ -592,7 +592,7 @@ def setup(app):
     # by then
     app.connect("config-inited", lambda app, config: main())
 
-    return {"version": fastplotlib.__version__, "parallel_read_safe": True}
+    return {"version": fastplotlibdawn.__version__, "parallel_read_safe": True}
 
 
 if __name__ == "__main__":

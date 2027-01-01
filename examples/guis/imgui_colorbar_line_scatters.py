@@ -11,8 +11,8 @@ transform the colormap spans.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import ImguiColorbar
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import ImguiColorbar
 
 figure = fpl.Figure(shape=(2, 1), names=[["sine", "gaussian"]], size=(700, 700))
 

@@ -10,7 +10,7 @@ The very compact style hides the subplot toolbar and frame, useful for figures w
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 fpl.style.very_compact()
 

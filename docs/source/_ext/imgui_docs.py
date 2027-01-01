@@ -174,8 +174,8 @@ class ElementRenderer:
 
         os.environ["WGPU_FORCE_OFFSCREEN"] = "1"
 
-        import wgpu
-        from rendercanvas.auto import RenderCanvas
+        import wgpudawn as wgpu
+        from rendercanvasdawn.auto import RenderCanvas
 
         self._wgpu = wgpu
         self._canvas = RenderCanvas(size=CANVAS_SIZE)
@@ -189,11 +189,11 @@ class ElementRenderer:
         self._size = imgui.ImVec2(0, 0)
 
     def _new_context(self):
-        from wgpu.utils.imgui import ImguiRenderer
+        from wgpudawn.utils.imgui import ImguiRenderer
 
         renderer = ImguiRenderer(self._device, self._canvas)
 
-        # the same fonts as ImguiFigure, so the images match a fastplotlib UI
+        # the same fonts as ImguiFigure, so the images match a fastplotlibdawn UI
         assets = Path(imgui_bundle.__file__).parent.joinpath("assets", "fonts")
         io = imgui.get_io()
         font = io.fonts.add_font_from_file_ttf(

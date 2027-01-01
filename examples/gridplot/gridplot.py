@@ -8,7 +8,7 @@ Example showing simple 2x2 grid layout with standard images from imageio.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 figure = fpl.Figure(shape=(2, 2), size=(700, 560))

@@ -15,7 +15,7 @@ Note that the vmin-vmax is reset when you replace the buffers.
 
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # create some data, diagonal sinusoidal bands
 xs = np.linspace(0, 2300, 2300, dtype=np.float16)

@@ -13,13 +13,13 @@ Without jupyterlab support, install desired GUI framework such as glfw, PyQt6, o
 
 .. code-block::
 
-    pip install -U "fastplotlib[imgui]"
+    pip install -U "fastplotlibdawn[imgui]"
 
 With jupyterlab support.
 
 .. code-block::
 
-    pip install -U "fastplotlib[notebook,imgui]"
+    pip install -U "fastplotlibdawn[notebook,imgui]"
 
 .. note:: ``imgui-bundle`` is required for the ``NDWidget``
 
@@ -30,32 +30,32 @@ Minimal, install desired GUI library such as PyQt6, PySide6, or glfw separately.
 
 .. code-block::
 
-    pip install fastplotlib
+    pip install fastplotlibdawn
 
 With jupyterlab support only.
 
 .. code-block::
 
-    pip install -U "fastplotlib[notebook]"
+    pip install -U "fastplotlibdawn[notebook]"
 
 Fastplotlib is also available on conda-forge. For imgui support you will need to separately install ``imgui-bundle``, and for jupyterlab you will need to install ``jupyter-rfb`` and ``simplejpeg`` which are all available on conda-forge.
 
 
-What is ``fastplotlib``?
+What is ``fastplotlibdawn``?
 ------------------------
 
-``fastplotlib`` is a cutting-edge plotting library built using the `pygfx <https://github.com/pygfx/pygfx>`_ rendering engine.
+``fastplotlibdawn`` is a cutting-edge plotting library built using the `pygfxdawn <https://github.com/pygfx/pygfx>`_ rendering engine.
 The lower-level details of the rendering process (i.e. defining a scene, camera, renderer, etc.) are abstracted away, allowing users to focus on their data.
-The fundamental goal of ``fastplotlib`` is to provide a high-level, expressive API that promotes large-scale explorative scientific visualization. We want to
+The fundamental goal of ``fastplotlibdawn`` is to provide a high-level, expressive API that promotes large-scale explorative scientific visualization. We want to
 make it easy and intuitive to produce interactive visualizations that are as performant and vibrant as a modern video game 😄
 
 
-``fastplotlib`` basics
+``fastplotlibdawn`` basics
 ----------------------
 
 Before giving a detailed overview of the library, here is a minimal example::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     import imageio.v3 as iio
 
     # create a `Figure`
@@ -76,18 +76,18 @@ Before giving a detailed overview of the library, here is a minimal example::
 .. image:: ../_static/guide_hello_world.png
 
 
-This is just a simple example of how the ``fastplotlib`` API works to create a plot, add some image data to the plot, and then visualize it.
-However, we are just scratching the surface of what is possible with ``fastplotlib``.
-Next, let's take a look at the building blocks of ``fastplotlib`` and how they can be used to create more complex visualizations.
+This is just a simple example of how the ``fastplotlibdawn`` API works to create a plot, add some image data to the plot, and then visualize it.
+However, we are just scratching the surface of what is possible with ``fastplotlibdawn``.
+Next, let's take a look at the building blocks of ``fastplotlibdawn`` and how they can be used to create more complex visualizations.
 
-In addition to this user guide, the Examples Gallery is the best place to learn how to do specific things in fastplotlib. The `quickstart notebook <https://github.com/fastplotlib/fastplotlib/blob/main/examples/notebooks/quickstart.ipynb>`_ is also an excellent introduction to the API, even if you do not plan to use ``fastplotlib`` in notebooks. Remember, ``fastplotlib`` code is pretty much identical whether it's used in jupyterlab, Qt, or glfw!
+In addition to this user guide, the Examples Gallery is the best place to learn how to do specific things in fastplotlibdawn. The `quickstart notebook <https://github.com/fastplotlib/fastplotlib/blob/main/examples/notebooks/quickstart.ipynb>`_ is also an excellent introduction to the API, even if you do not plan to use ``fastplotlibdawn`` in notebooks. Remember, ``fastplotlibdawn`` code is pretty much identical whether it's used in jupyterlab, Qt, or glfw!
 
 If you still need help don't hesitate to post an issue or discussion post!
 
 Figure
 ------
 
-The starting point for creating any visualization in ``fastplotlib`` is a ``Figure`` object. This can be a single subplot or many subplots.
+The starting point for creating any visualization in ``fastplotlibdawn`` is a ``Figure`` object. This can be a single subplot or many subplots.
 The ``Figure`` object houses and takes care of the underlying rendering components such as the camera, controller, renderer, and canvas.
 Most users won't need to use these directly; however, the ability to directly interact with the rendering engine is still available if
 needed.
@@ -381,13 +381,13 @@ Fancy indexing is also supported! ::
 Selectors
 ---------
 
-A primary feature of ``fastplotlib`` is the ability to easily interact with your data. Two extremely helpful tools that can
+A primary feature of ``fastplotlibdawn`` is the ability to easily interact with your data. Two extremely helpful tools that can
 be used in order to facilitate this process are a ``LinearSelector`` and ``LinearRegionSelector``.
 
 A ``LinearSelector`` is a horizontal or vertical line slider. This tool allows you to very easily select different points in your
 data. Let's look at an example: ::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     import numpy as np
 
     # generate data
@@ -452,7 +452,7 @@ event object will have relevant information that can be used in the callback. Se
 Graphic property events
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-All ``Graphic`` events are instances of ``fastplotlib.GraphicFeatureEvent`` and have the following attributes:
+All ``Graphic`` events are instances of ``fastplotlibdawn.GraphicFeatureEvent`` and have the following attributes:
 
     +------------+-------------+-----------------------------------------------+
     | attribute  | type        | description                                   |
@@ -463,7 +463,7 @@ All ``Graphic`` events are instances of ``fastplotlib.GraphicFeatureEvent`` and 
     +------------+-------------+-----------------------------------------------+
     | info       | dict        | event info dictionary                         |
     +------------+-------------+-----------------------------------------------+
-    | target     | WorldObject | pygfx rendering engine object for the graphic |
+    | target     | WorldObject | pygfxdawn rendering engine object for the graphic |
     +------------+-------------+-----------------------------------------------+
     | time_stamp | float       | time when the event occurred, in ms           |
     +------------+-------------+-----------------------------------------------+
@@ -630,7 +630,7 @@ Renderer event handlers can be added using a method or a decorator.
 
 For example: ::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     import numpy as np
 
     # generate some circles
@@ -676,7 +676,7 @@ Integrating with UI libraries
 -----------------------------
 
 After you are comfortable with creating graphics, changing their properties, and creating events, you can easily integrate
-``fastplotlib`` with common UI libraries such as ``ipywidgets``, ``Qt``, and ``imgui``. ``wx`` should also work but this
+``fastplotlibdawn`` with common UI libraries such as ``ipywidgets``, ``Qt``, and ``imgui``. ``wx`` should also work but this
 is not thoroughly tested.
 
 ipywidgets
@@ -684,7 +684,7 @@ ipywidgets
 
 The `ipywidgets <https://ipywidgets.readthedocs.io/en/stable/>`_ library is great for rapidly building UIs for prototyping
 in jupyter. It is particularly useful for scientific and engineering applications since we can rapidly create a UI to
-interact with our ``fastplotlib`` visualization. The main downside is that it only works in jupyter.
+interact with our ``fastplotlibdawn`` visualization. The main downside is that it only works in jupyter.
 
 .. image:: ../_static/guide_ipywidgets.webp
 
@@ -703,16 +703,16 @@ imgui
 ^^^^^
 
 `Imgui <https://github.com/pthom/imgui_bundle>`_ is also a very popular library used for building UIs. The difference
-between imgui and ipywidgets, Qt, and wx is the imgui UI can be rendered directly on the same canvas as a fastplotlib
+between imgui and ipywidgets, Qt, and wx is the imgui UI can be rendered directly on the same canvas as a fastplotlibdawn
 ``Figure``. This is hugely advantageous, it means that you can write an imgui UI and it will run on any GUI backend,
 i.e. it will work in jupyter, Qt, glfw and wx windows! The programming model is different from Qt and ipywidgets, there
 are no callbacks, but it is easy to learn if you see a few examples.
 
 .. image:: ../_static/guide_imgui.png
 
-We specifically use `imgui-bundle <https://github.com/pthom/imgui_bundle>`_ for the python bindings in fastplotlib.
+We specifically use `imgui-bundle <https://github.com/pthom/imgui_bundle>`_ for the python bindings in fastplotlibdawn.
 
-To install ``fastplotlib`` with ``imgui`` use the ``imgui`` extras option, i.e. ``pip install fastplotlib[imgui]``, or ``pip install imgui_bundle`` if you've already installed fastplotlib.
+To install ``fastplotlibdawn`` with ``imgui`` use the ``imgui`` extras option, i.e. ``pip install fastplotlibdawn[imgui]``, or ``pip install imgui_bundle`` if you've already installed fastplotlibdawn.
 
 Fastplotlib comes built-in with imgui UIs for subplot toolbars and a standard right-click menu with a number of options.
 The standard right-click menu can be extended or replaced, and a right-click popup can also be set on a ``Subplot`` or
@@ -731,7 +731,7 @@ to easily navigate through different dimensions of your data. The image widget s
 
 Let's look at an example: ::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     import imageio.v3 as iio
 
     movie = iio.imread("imageio:cockatoo.mp4")
@@ -750,7 +750,7 @@ Animations
 
 An animation function is a user-defined function that gets called on every rendering cycle. Let's look at an example: ::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
     import numpy as np
 
     # generate some data
@@ -792,7 +792,7 @@ user-defined function will receive a subplot instance as an argument when it is 
 Spaces
 ------
 
-There are several spaces to consider when using ``fastplotlib``:
+There are several spaces to consider when using ``fastplotlibdawn``:
 
 1) World Space
 
@@ -830,7 +830,7 @@ JupyterLab and IPython
 
 In ``jupyter lab`` you have the option to embed ``Figures`` in regular output cells, on the side with ``sidecar``,
 or show figures in separate Qt windows. Note: Once you have selected a display mode, we do not recommend switching to
-a different display mode. Restart the kernel to reliably choose a different display mode. By default, fastplotlib
+a different display mode. Restart the kernel to reliably choose a different display mode. By default, fastplotlibdawn
 figures will be embedded in the notebook cell's output.
 
 The `quickstart example notebook <https://github.com/fastplotlib/fastplotlib/blob/main/examples/notebooks/quickstart.ipynb>`_
@@ -868,7 +868,7 @@ server side and the client only receives a jpeg stream of rendered frames. This 
 datasets on remote servers since the rendering is done remotely and you do not transfer any of the raw data to the
 client.
 
-You can create dashboards or webapps with ``fastplotlib`` by running the notebook with
+You can create dashboards or webapps with ``fastplotlibdawn`` by running the notebook with
 `voila <https://github.com/voila-dashboards/voila>`_. This is great for sharing visualizations of very large datasets
 that are too large to share over the internet, and creating fast interactive applications for the analysis of very
 large datasets.
@@ -876,8 +876,8 @@ large datasets.
 Qt windows in jupyter and IPython
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Qt windows can also be used for displaying fastplotlib figures in an interactive jupyterlab or IPython. You must run
-``%gui qt`` **before** importing ``fastplotlib`` (or ``wgpu``). This would typically be done at the very top of your
+Qt windows can also be used for displaying fastplotlibdawn figures in an interactive jupyterlab or IPython. You must run
+``%gui qt`` **before** importing ``fastplotlibdawn`` (or ``wgpu``). This would typically be done at the very top of your
 notebook.
 
 Note that this only works if you are using jupyterlab or ipython locally, this cannot be used for remote rendering.
@@ -893,7 +893,7 @@ You can configure global defaults for various components such as ``Figure``, ``S
 and the graphics. Defaults are set on the class under ``config``, grouped by the method that takes
 the argument, where ``init`` is the constructor::
 
-    import fastplotlib as fpl
+    import fastplotlibdawn as fpl
 
     fpl.LineGraphic.config.init.colors = "magenta"
     fpl.LineGraphic.config.init.thickness = 5.0
@@ -909,13 +909,13 @@ Configurable components:
 +----------------------------------------------------+--------------------------+
 | component                                          | configurable methods     |
 +====================================================+==========================+
-| ``fastplotlib.Figure``                             | ``init``, ``show``       |
+| ``fastplotlibdawn.Figure``                             | ``init``, ``show``       |
 +----------------------------------------------------+--------------------------+
-| ``fastplotlib.layouts.Subplot``                    | ``init``, ``auto_scale`` |
+| ``fastplotlibdawn.layouts.Subplot``                    | ``init``, ``auto_scale`` |
 +----------------------------------------------------+--------------------------+
-| ``fastplotlib.Axes``                               | ``init``                 |
+| ``fastplotlibdawn.Axes``                               | ``init``                 |
 +----------------------------------------------------+--------------------------+
-| every ``Graphic``, ex. ``fastplotlib.LineGraphic`` | ``init``                 |
+| every ``Graphic``, ex. ``fastplotlibdawn.LineGraphic`` | ``init``                 |
 +----------------------------------------------------+--------------------------+
 
 Print every configurable class with all of its options and their current values::
@@ -963,7 +963,7 @@ Options that are dicts
 
 Some options are themselves kwargs, such as ``Subplot.config.init.frame_kwargs`` and
 ``Axes.config.init.grid_kwargs``. Assigning to one of these replaces the whole dict.
-``fastplotlib.global_config.update()`` merges dicts instead, recursing into nested dicts::
+``fastplotlibdawn.global_config.update()`` merges dicts instead, recursing into nested dicts::
 
     fpl.global_config.update(
         fpl.layouts.Subplot.config.init,
@@ -974,12 +974,12 @@ Some options are themselves kwargs, such as ``Subplot.config.init.frame_kwargs``
 Styles
 ^^^^^^
 
-``fastplotlib.style`` holds preset styles, and styles can be merged with subsequent calls::
+``fastplotlibdawn.style`` holds preset styles, and styles can be merged with subsequent calls::
 
     fpl.style.light()
     fpl.style.compact()
 
 Available styles are:
 
-.. autoclass:: fastplotlib.style
+.. autoclass:: fastplotlibdawn.style
     :members:

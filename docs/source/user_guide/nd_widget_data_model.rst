@@ -36,7 +36,7 @@ current view are read so that arrays can be lazy and far larger than RAM or VRAM
 representation is not fixed by the shape of the data, so the same array can be drawn as a line collection, a
 stack, a scatter or a heatmap, and the representation can be changed while the widget is running.
 
-``NDWidget`` requires ``imgui-bundle``, install it with ``pip install "fastplotlib[imgui]"``.
+``NDWidget`` requires ``imgui-bundle``, install it with ``pip install "fastplotlibdawn[imgui]"``.
 
 The data model
 --------------
@@ -395,7 +395,7 @@ the shape of the slice changes. ::
                            Graphic     LineStack, ImageGraphic, ScatterCollection, ...
 
 ``ndg.graphic`` is the ``Graphic`` itself, so tooltips, event handlers, selectors and colormaps work on it
-as they do anywhere else in fastplotlib.
+as they do anywhere else in fastplotlibdawn.
 
 ``NDSlicer``
 ^^^^^^^^^^^^
@@ -507,7 +507,7 @@ named columns of a ``pandas.DataFrame`` instead of from an array. It takes one `
 element, which is the shape of pose tracking output, so ``l`` is the number of tuples and ``p`` is the
 number of rows. It is reached through ``fpl.nds_extras.pandas.PandasSlicer``. Every module under
 ``fpl.nds_extras`` is named after the library that it requires and is imported when you access it, so
-nothing there is imported along with fastplotlib.
+nothing there is imported along with fastplotlibdawn.
 
 To read from something else, subclass the slicer whose output the graphic expects and implement ``get``,
 which receives :math:`\Lambda` and returns the slice. ``_get_dw_slice(indices)`` gives the display window

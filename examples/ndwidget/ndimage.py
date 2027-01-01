@@ -9,7 +9,7 @@ NDWidget image example
 # sphinx_gallery_pygfx_docs = 'animate 6s 20fps'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 data = np.random.rand(1000, 30, 64, 64)

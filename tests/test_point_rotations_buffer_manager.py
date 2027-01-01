@@ -2,9 +2,9 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import fastplotlib as fpl
-import pygfx
-from fastplotlib.graphics.features import GraphicFeatureEvent, VertexRotations
+import fastplotlibdawn as fpl
+import pygfxdawn
+from fastplotlibdawn.graphics.features import GraphicFeatureEvent, VertexRotations
 
 from .utils import (
     generate_slice_indices,

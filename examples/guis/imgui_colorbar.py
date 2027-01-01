@@ -9,9 +9,9 @@ Create an ImguiColorbar manually and add it to the right edge of each subplot.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
-from fastplotlib.ui import ImguiColorbar
+from fastplotlibdawn.ui import ImguiColorbar
 
 # a grayscale image and an RGB image
 camera = iio.imread("imageio:camera.png")

@@ -1,9 +1,9 @@
 import numpy as np
-import pygfx
+import pygfxdawn
 from numpy import testing as npt
 
-from fastplotlib.graphics.features import TextureArray
-from fastplotlib.graphics.image import _ImageTile
+from fastplotlibdawn.graphics.features import TextureArray
+from fastplotlibdawn.graphics.image import _ImageTile
 
 
 MAX_TEXTURE_SIZE = 1024
@@ -25,7 +25,7 @@ def check_texture_array(
     assert ta.buffer.size == buffer_size
     assert ta.buffer.shape == buffer_shape
 
-    assert all([isinstance(texture, pygfx.Texture) for texture in ta.buffer.ravel()])
+    assert all([isinstance(texture, pygfxdawn.Texture) for texture in ta.buffer.ravel()])
 
     assert ta.row_indices.size == row_indices_size
     assert ta.col_indices.size == col_indices_size

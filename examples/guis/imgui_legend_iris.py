@@ -11,8 +11,8 @@ label for each of its values, so the legend has an entry per species and an entr
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.ui import Legend
+import fastplotlibdawn as fpl
+from fastplotlibdawn.ui import Legend
 from sklearn.cluster import KMeans
 from sklearn import datasets
 

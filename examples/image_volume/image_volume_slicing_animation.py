@@ -11,7 +11,7 @@ For an example with UI sliders see the "Volume modes" example.
 # sphinx_gallery_pygfx_docs = 'animate 8s'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 

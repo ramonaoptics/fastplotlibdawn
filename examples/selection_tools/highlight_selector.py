@@ -12,10 +12,10 @@ Shift-click appends; plain click replaces the selection.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
-from fastplotlib.graphics import ImageGraphic
-from fastplotlib.graphics.selectors import ImageHighlightSelector
-from fastplotlib.utils.functions import heatmap_to_positions
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics import ImageGraphic
+from fastplotlibdawn.graphics.selectors import ImageHighlightSelector
+from fastplotlibdawn.utils.functions import heatmap_to_positions
 
 # --- synthetic data ---
 n_t = 100

@@ -4,7 +4,7 @@ Unit circle
 
 Example with linear selectors on a sine and cosine function that demonstrates the unit circle.
 
-This shows how fastplotlib supports bidirectional events, drag the linear selector on the sine
+This shows how fastplotlibdawn supports bidirectional events, drag the linear selector on the sine
 or cosine function and they will both move together.
 
 Click on the sine or cosine function to set the colormap transform to illustrate the sine or
@@ -16,7 +16,7 @@ cosine function output values on the unit circle.
 
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 # helper function to make a cirlce

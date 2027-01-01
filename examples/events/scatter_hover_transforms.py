@@ -20,8 +20,8 @@ from sklearn.preprocessing import (
     PowerTransformer,
 )
 
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 import numpy as np
 
 # get the dataset
@@ -37,7 +37,7 @@ y = dataset["target"]
 scalers = [PowerTransformer, QuantileTransformer, StandardScaler]
 names = ["Original Data", *[s.__name__ for s in scalers]]
 
-# fastplotlib code starts here, make a figure
+# fastplotlibdawn code starts here, make a figure
 figure = fpl.Figure(
     shape=(2, 2),
     names=names,
@@ -78,7 +78,7 @@ for scaler in scalers:
 old_props = {"index": None, "size": None, "edge_colors": None}
 
 
-def highlight_point(ev: pygfx.PointerEvent):
+def highlight_point(ev: pygfxdawn.PointerEvent):
     # event handler to highlight the point when the mouse moves over it
     global old_props
 

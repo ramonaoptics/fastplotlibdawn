@@ -10,7 +10,7 @@ plots a line to show these mappings.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 figure = fpl.Figure(size=(700, 560))
 

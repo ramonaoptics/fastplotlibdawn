@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-import fastplotlib as fpl
-import pygfx
+import fastplotlibdawn as fpl
+import pygfxdawn
 
 
 def test_cameras_controller_properties():
@@ -44,13 +44,13 @@ def test_cameras_controller_properties():
     ):
         match controller_type:
             case "panzoom":
-                assert isinstance(subplot_controller, pygfx.PanZoomController)
+                assert isinstance(subplot_controller, pygfxdawn.PanZoomController)
             case "fly":
-                assert isinstance(subplot_controller, pygfx.FlyController)
+                assert isinstance(subplot_controller, pygfxdawn.FlyController)
             case "orbit":
-                assert isinstance(subplot_controller, pygfx.OrbitController)
+                assert isinstance(subplot_controller, pygfxdawn.OrbitController)
             case "trackball":
-                assert isinstance(subplot_controller, pygfx.TrackballController)
+                assert isinstance(subplot_controller, pygfxdawn.TrackballController)
 
     # check changing cameras
     fig[0, 0].camera = "3d"
@@ -60,10 +60,10 @@ def test_cameras_controller_properties():
 
     # test changing controller
     fig[1, 1].controller = "fly"
-    assert isinstance(fig[1, 1].controller, pygfx.FlyController)
+    assert isinstance(fig[1, 1].controller, pygfxdawn.FlyController)
     assert fig[1, 1].controller is fig.controllers[1, 1]
     fig[0, 2].controller = "panzoom"
-    assert isinstance(fig[0, 2].controller, pygfx.PanZoomController)
+    assert isinstance(fig[0, 2].controller, pygfxdawn.PanZoomController)
     assert fig[0, 2].controller is fig.controllers[0, 2]
 
 
@@ -86,11 +86,11 @@ def test_controller_ids_int_change_controllers():
         shape=(3, 3), cameras=cameras, controller_ids=ids, canvas="offscreen"
     )
 
-    assert isinstance(fig[0, 1].controller, pygfx.FlyController)
+    assert isinstance(fig[0, 1].controller, pygfxdawn.FlyController)
 
     # changing controller when id matches should change the others too
     fig[0, 1].controller = "panzoom"
-    assert isinstance(fig[0, 1].controller, pygfx.PanZoomController)
+    assert isinstance(fig[0, 1].controller, pygfxdawn.PanZoomController)
     assert fig[0, 1].controller is fig[0, 2].controller is fig[2, 1].controller
     assert set(fig[0, 1].controller.cameras) == {
         fig[0, 1].camera,
@@ -100,7 +100,7 @@ def test_controller_ids_int_change_controllers():
 
     # change to orbit
     fig[0, 1].controller = "orbit"
-    assert isinstance(fig[0, 1].controller, pygfx.OrbitController)
+    assert isinstance(fig[0, 1].controller, pygfxdawn.OrbitController)
     assert fig[0, 1].controller is fig[0, 2].controller is fig[2, 1].controller
     assert set(fig[0, 1].controller.cameras) == {
         fig[0, 1].camera,
@@ -151,11 +151,11 @@ def test_set_controllers_from_existing_controllers():
     for fig1_subplot, fig2_subplot in zip(fig, fig2):
         assert fig1_subplot.controller is fig2_subplot.controller
 
-    cameras = [[pygfx.PerspectiveCamera(), "3d"], ["3d", "2d"]]
+    cameras = [[pygfxdawn.PerspectiveCamera(), "3d"], ["3d", "2d"]]
 
     controllers = [
-        [pygfx.FlyController(cameras[0][0]), pygfx.TrackballController()],
-        [pygfx.OrbitController(), pygfx.PanZoomController()],
+        [pygfxdawn.FlyController(cameras[0][0]), pygfxdawn.TrackballController()],
+        [pygfxdawn.OrbitController(), pygfxdawn.PanZoomController()],
     ]
 
     fig = fpl.Figure(

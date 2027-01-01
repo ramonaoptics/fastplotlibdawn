@@ -10,7 +10,7 @@ Configuration values are used for any argument that is not explicitly passed.
 
 import imageio.v3 as iio
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 fpl.LineGraphic.config.init.colors = "magenta"
 fpl.LineGraphic.config.init.thickness = 4

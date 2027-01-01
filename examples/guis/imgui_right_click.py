@@ -11,7 +11,7 @@ You can set an imgui popup that is opened by a right-click on a Figure, Subplot 
 import numpy as np
 import imageio.v3 as iio
 from scipy.ndimage import gaussian_filter
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from imgui_bundle import imgui
 
 data1 = iio.imread("imageio:camera.png").astype(np.float32)

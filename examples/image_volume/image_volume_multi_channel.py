@@ -9,7 +9,7 @@ Example with multi-channel volume images. Use alpha_mode "add" for additive blen
 # run_example = false
 # sphinx_gallery_pygfx_docs = 'code'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from ome_zarr.io import parse_url
 from ome_zarr.reader import Reader
 

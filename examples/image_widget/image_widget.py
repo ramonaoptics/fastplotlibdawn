@@ -11,8 +11,8 @@ colorbar to pick colormaps.
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
-import imageio.v3 as iio  # not a fastplotlib dependency, only used for examples
+import fastplotlibdawn as fpl
+import imageio.v3 as iio  # not a fastplotlibdawn dependency, only used for examples
 
 a = iio.imread("imageio:camera.png")
 iw = fpl.ImageWidget(data=a, cmap="viridis", figure_kwargs={"size": (700, 560)})

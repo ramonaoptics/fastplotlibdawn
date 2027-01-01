@@ -9,7 +9,7 @@ You can add imgui windows to the Figure edges, a subplot edge, and as floating o
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from imgui_bundle import imgui
 
 figure = fpl.Figure(shape=(1, 2), size=(1000, 700))

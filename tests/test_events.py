@@ -2,10 +2,10 @@ from functools import partial
 import pytest
 import numpy as np
 from numpy import testing as npt
-import pygfx
+import pygfxdawn
 
-import fastplotlib as fpl
-from fastplotlib.graphics.features import GraphicFeatureEvent
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics.features import GraphicFeatureEvent
 
 
 def make_positions_data() -> np.ndarray:

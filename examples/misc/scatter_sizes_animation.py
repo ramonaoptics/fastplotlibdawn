@@ -9,7 +9,7 @@ Animate scatter sizes
 # sphinx_gallery_pygfx_docs = 'animate 6s'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 xs = np.linspace(0, 10 * np.pi, 1_000)
 # sine wave

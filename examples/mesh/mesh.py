@@ -8,8 +8,8 @@ Example showing a simple mesh
 # test_example = true
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
-import pygfx as gfx
+import fastplotlibdawn as fpl
+import pygfxdawn as gfx
 
 
 figure = fpl.Figure(size=(700, 560), cameras="3d", controller_types="orbit")

@@ -10,7 +10,7 @@ button to move both selectors to the clicked location.
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from imageio import v3 as iio
 
 image_data = iio.imread("imageio:coins.png")

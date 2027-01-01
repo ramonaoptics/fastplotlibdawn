@@ -10,7 +10,7 @@ Example showing how to plot line collections
 
 from itertools import product
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 def make_circle(center, radius: float, n_points: int = 75) -> np.ndarray:

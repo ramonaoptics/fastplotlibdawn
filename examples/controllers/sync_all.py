@@ -9,7 +9,7 @@ Use one controller for all subplots.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 
 xs = np.linspace(0, 2 * np.pi, 100)

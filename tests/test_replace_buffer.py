@@ -5,7 +5,7 @@ import pytest
 import numpy as np
 from itertools import product
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 from .utils_textures import MAX_TEXTURE_SIZE, check_texture_array, check_image_graphic
 
 # These are only de-referencing tests for positions graphics, and ImageGraphic

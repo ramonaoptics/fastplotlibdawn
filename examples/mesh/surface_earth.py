@@ -10,7 +10,7 @@ with respect to the ecliptic (the xz plane in the visualization).
 # test_example = false
 # sphinx_gallery_pygfx_docs = 'animate 8s'
 
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import numpy as np
 import imageio.v3 as iio
 import pylinalg as la

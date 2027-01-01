@@ -9,14 +9,14 @@ This is the main base class within layouts. A ``Subplot`` and ``Dock`` are areas
 
 ``PlotArea`` has the following key properties that allow it to be a "plot area" that can be used to view graphical objects:
 
-* scene - instance of ``pygfx.Scene``
+* scene - instance of ``pygfxdawn.Scene``
 * canvas - instance of ``WgpuCanvas``
-* renderer - instance of ``pygfx.WgpuRenderer``
-* viewport - instance of ``pygfx.Viewport``
-* camera - instance of ``pygfx.PerspectiveCamera``, we always just use ``PerspectiveCamera`` and just set ``camera.fov = 0`` for orthographic projections
-* controller - instance of ``pygfx.Controller``
+* renderer - instance of ``pygfxdawn.WgpuRenderer``
+* viewport - instance of ``pygfxdawn.Viewport``
+* camera - instance of ``pygfxdawn.PerspectiveCamera``, we always just use ``PerspectiveCamera`` and just set ``camera.fov = 0`` for orthographic projections
+* controller - instance of ``pygfxdawn.Controller``
 
-If these concepts are unfamiliar to you we recommend learning about how rendering engines work, the pygfx guide
+If these concepts are unfamiliar to you we recommend learning about how rendering engines work, the pygfxdawn guide
 is a great place to start! https://docs.pygfx.org/stable/guide.html
 
 Here is also a short video that goes through the basic concepts: https://www.youtube.com/watch?v=cvcAjgMUPUA

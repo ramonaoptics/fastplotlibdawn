@@ -19,11 +19,11 @@ import numpy as np
 from numpy import testing as npt
 import pytest
 
-import pygfx
+import pygfxdawn
 import cmap as cmap_lib
 
-import fastplotlib as fpl
-from fastplotlib.graphics import (
+import fastplotlibdawn as fpl
+from fastplotlibdawn.graphics import (
     LineCollection,
     ScatterCollection,
     ImageCollection,
@@ -33,7 +33,7 @@ from fastplotlib.graphics import (
     LineGraphic,
     ScatterGraphic,
 )
-from fastplotlib.graphics.features import (
+from fastplotlibdawn.graphics.features import (
     VertexPositions,
     VertexColors,
     UniformColor,
@@ -58,7 +58,7 @@ N_DATAPOINTS = 10
 
 # five distinct single colors, one per graphic, and their RGBA truth
 PER_GRAPHIC_COLORS = ["r", "g", "b", "cyan", "magenta"]
-PER_GRAPHIC_COLORS_TRUTH = np.vstack([pygfx.Color(c) for c in PER_GRAPHIC_COLORS])
+PER_GRAPHIC_COLORS_TRUTH = np.vstack([pygfxdawn.Color(c) for c in PER_GRAPHIC_COLORS])
 
 
 # ---------------------------------------------------------------------------
@@ -684,8 +684,8 @@ def test_scatter_edge_colors_and_width():
     assert all(g._edge_width.value == 3.0 for g in collection.graphics)
     collection.edge_colors[:] = "blue"
     for graphic in collection.graphics:
-        # UniformEdgeColor stores the raw user input, so normalize through pygfx.Color to verify
-        npt.assert_almost_equal(np.asarray(pygfx.Color(graphic._edge_colors.value)), [0, 0, 1, 1])
+        # UniformEdgeColor stores the raw user input, so normalize through pygfxdawn.Color to verify
+        npt.assert_almost_equal(np.asarray(pygfxdawn.Color(graphic._edge_colors.value)), [0, 0, 1, 1])
 
 
 @pytest.mark.parametrize(

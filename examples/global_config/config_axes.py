@@ -9,7 +9,7 @@ Configuration values are used for any argument that is not explicitly passed.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 
 # these can also be set simultaneously:
 # fpl.global_config.update(fpl.Axes.config.init, color="red", tick_size=16, line_width=4)

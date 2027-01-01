@@ -9,7 +9,7 @@ Example showing an image as a surface.
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import imageio.v3 as iio
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import scipy.ndimage
 
 im = iio.imread("imageio:astronaut.png")

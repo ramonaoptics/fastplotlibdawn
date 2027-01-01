@@ -11,13 +11,13 @@ frame that can be updated using a QSlider.
 # sphinx_gallery_pygfx_docs = 'code'
 
 from PyQt6 import QtWidgets, QtCore
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import imageio.v3 as iio
 
 
 video = iio.imread("imageio:cockatoo.mp4")
 
-# fastplotlib and wgpu will auto-detect if Qt is imported and then use the Qt canvas and output context
+# fastplotlibdawn and wgpu will auto-detect if Qt is imported and then use the Qt canvas and output context
 fig = fpl.Figure()
 
 fig[0, 0].add_image(video[0], name="video")

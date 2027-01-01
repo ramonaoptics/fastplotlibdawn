@@ -9,7 +9,7 @@ Example showing how to plot a stack of lines
 # sphinx_gallery_pygfx_docs = 'screenshot'
 
 import numpy as np
-import fastplotlib as fpl
+import fastplotlibdawn as fpl
 import cmap as cmap_lib
 from itertools import repeat
 
