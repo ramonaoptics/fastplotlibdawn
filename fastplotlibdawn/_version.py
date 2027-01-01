@@ -9,7 +9,7 @@ from pathlib import Path
 
 # This is the reference version number, to be bumped before each release.
 # The build system detects this definition when building a distribution.
-__version__ = "0.7.1"
+__version__ = "0.7.1.1"
 
 # Allow using nearly the same code in different projects
 project_name = "fastplotlibdawn"
@@ -35,8 +35,8 @@ def get_extended_version():
 
     release, post, labels = get_version_info_from_git()
 
-    # Sample first 3 parts of __version__
-    base_release = ".".join(__version__.split(".")[:3])
+    # Sample first 4 parts of __version__
+    base_release = ".".join(__version__.split(".")[:4])
 
     # Check release
     if not release:
